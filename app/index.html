@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Potaco Basketbol XOX</title>
+<meta name="claude:search" content="Potaco is a basketball tic-tac-toe trivia game with NBA and EuroLeague players. A menu offers game types such as country versus club, club versus club, NBA only or EuroLeague only, and easy, medium or hard difficulty. Each cell of a 3x3 grid crosses two clues and players take turns naming a player who fits both, online with a room code or two people on one device. It looks like a hardwood court with a scoreboard, orange and green marks, in Turkish and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arena night, scoreboard energy, tidy and friendly
+   IDEA: an arena programme: a jumbotron menu over a hardwood court, picks like jersey tags
+   PICTURE: menu = scoreboard with the court key drawn below; game = the 3x3 grid painted like the key
+   COLOUR and TYPE: maple floor, ink, court orange (X) and paint green (O); Barlow Condensed + Barlow
+   LAYOUT: one column for phones, screens swap in place; answer sheet slides up from the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f2e2c4,#17120d);--floor:light-dark(#e8cf9f,#241b13);--ink:light-dark(#1f1a14,#f3e8d6);--mute:light-dark(#6d5d47,#b5a58c);--line:light-dark(#fffaf0,#3a2e22);--x:#e0561b;--o:light-dark(#1d6b4f,#3fae84);--card:light-dark(#fffaf1,#211910);--bad:#c0392b;--board:#1f1a14;--board-ink:#f6ead6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);padding:8px 16px;font-weight:600}
+button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+button.pri{background:var(--x);border-color:var(--x);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;border-bottom:3px solid var(--ink)}
+.top .logo{font-family:"Barlow Condensed";font-weight:800;font-size:28px;line-height:1;margin:0;background:none;border:0;padding:0;min-height:0}
+.top .logo b{color:var(--x)}
+.top .sp{flex:1}
+.lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;min-width:46px;background:transparent;min-height:38px;padding:4px 8px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.back{min-height:38px;padding:4px 12px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(16px,3vw,28px) max(4vw,14px) 40px}
+</style>
+<header class="top">
+  <button class="back hide" id="bBack" data-i="back">‹ Menü</button>
+  <button class="logo" id="bLogo" aria-label="Potaco">Pota<b>co</b></button>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</header>
+
+<style>
+.jumbo{background:var(--board);color:var(--board-ink);border-radius:22px;padding:22px 20px 18px;position:relative;overflow:hidden;box-shadow:0 8px 0 var(--x)}
+.jumbo::before{content:"";position:absolute;inset:8px;border:2px dashed #ffffff22;border-radius:16px;pointer-events:none}
+.jumbo h1{margin:0;font-size:clamp(46px,12vw,72px);line-height:.95;font-weight:800}
+.jumbo h1 b{color:var(--x)}
+.jumbo .tag{font-family:"Barlow Condensed";font-size:20px;color:#ffb38a;margin-top:2px}
+.jumbo p{margin:12px 0 0;color:#e8dcc6;max-width:46ch;font-size:15px}
+.lights{display:flex;gap:6px;position:absolute;right:18px;top:20px}
+.lights i{width:10px;height:10px;border-radius:50%;background:var(--x);opacity:.35;animation:blink 2.4s infinite}
+.lights i:nth-child(2){animation-delay:.4s}.lights i:nth-child(3){animation-delay:.8s}
+@keyframes blink{50%{opacity:1}}
+.court{display:block;width:100%;max-width:360px;margin:18px auto 6px;height:auto}
+.menu{display:grid;gap:10px;margin-top:8px}
+.mbtn{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:14px;min-height:64px;background:var(--card);box-shadow:4px 4px 0 var(--ink);transition:transform .12s}
+.mbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.mbtn .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:20px;color:#fff;background:var(--x)}
+.mbtn.g .ic{background:var(--o)}.mbtn.k .ic{background:var(--ink);color:var(--bg)}
+.mbtn b{display:block;font-family:"Barlow Condensed";font-size:22px;line-height:1.05}
+.mbtn span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
+.err{color:var(--bad);font-weight:600;min-height:1.3em;font-size:14px}
+</style>
+<main class="wrap" id="sHome">
+  <section class="jumbo">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>Pota<b>co</b></h1>
+    <div class="tag">NBA × EuroLeague XOX</div>
+    <p data-i="heroP">Her hücre iki ipucunu birleştirir. Sıran gelince ikisine de uyan oyuncuyu yaz, üç hücreyi yan yana dizen kazanır.</p>
+  </section>
+  <svg class="court" viewBox="0 0 360 120" aria-hidden="true">
+    <defs><pattern id="wd" width="360" height="12" patternUnits="userSpaceOnUse"><rect width="360" height="12" fill="var(--floor)"/><path d="M0 11.5H360M70 0V12M190 0V12M300 0V12" stroke="var(--line)" opacity=".55"/></pattern></defs>
+    <rect x="3" y="3" width="354" height="114" rx="14" fill="url(#wd)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M180 3V117" stroke="var(--line)" stroke-width="4"/><circle cx="180" cy="60" r="26" fill="none" stroke="var(--line)" stroke-width="4"/>
+    <rect x="3" y="30" width="62" height="60" fill="var(--x)" opacity=".85"/><rect x="295" y="30" width="62" height="60" fill="var(--o)" opacity=".85"/>
+    <path d="M65 30a30 30 0 0 1 0 60M295 30a30 30 0 0 0 0 60" fill="none" stroke="var(--line)" stroke-width="4"/>
+    <g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M22 48l24 24M46 48l-24 24"/></g>
+    <circle cx="326" cy="60" r="13" fill="none" stroke="#fff" stroke-width="6"/>
+  </svg>
+  <nav class="menu">
+    <button class="mbtn" id="mLocal"><span class="ic">2P</span><span><b data-i="mLocal">Bu cihazda oyna</b><span data-i="mLocalS">Aynı telefonda sırayla, iki kişi</span></span></button>
+    <button class="mbtn g" id="mCreate"><span class="ic">ON</span><span><b data-i="mCreate">Online oda kur</b><span data-i="mCreateS">Kodu arkadaşına gönder, o da katılsın</span></span></button>
+    <button class="mbtn g" id="mJoin"><span class="ic">#</span><span><b data-i="mJoin">Odaya katıl</b><span data-i="mJoinS">Arkadaşının verdiği 5 harfli kodla</span></span></button>
+    <button class="mbtn k" id="mHow"><span class="ic">?</span><span><b data-i="mHow">Nasıl oynanır</b><span data-i="mHowS">Kurallar ve ipuçları</span></span></button>
+  </nav>
+  <div class="err" id="homeErr" role="alert"></div>
+  <div class="foot" id="src"></div>
+</main>
+
+<style>
+.sec{margin:0 0 22px}
+.sec h2{font-size:26px;margin:0 0 4px;line-height:1.1}
+.sec .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;min-height:66px;position:relative}
+.mode b{font-family:"Barlow Condensed";font-size:19px;line-height:1.05}
+.mode small{color:var(--mute);font-weight:500;font-size:12px;line-height:1.25}
+.mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mode[aria-pressed=true] small{color:inherit;opacity:.75}
+.mode[aria-pressed=true]::after{content:"";position:absolute;right:10px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--x)}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.diff button{border:0;border-radius:0;font-family:"Barlow Condensed";font-size:20px;min-height:50px;background:var(--card)}
+.diff button+button{border-left:2px solid var(--ink)}
+.diff button[aria-pressed=true]{background:var(--x);color:#fff}
+.dnote{font-size:14px;color:var(--mute);margin:10px 2px 0;min-height:2.6em}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field input{width:100%;min-height:50px;font-size:17px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:var(--card)}
+.go{width:100%;min-height:58px;font-family:"Barlow Condensed";font-size:24px;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:380px){.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap hide" id="sSetup">
+  <section class="sec">
+    <h2 data-i="modeH">Oyun türü</h2>
+    <p class="hint" data-i="modeHint">Izgaranın satır ve sütunlarında neler olacağını seç.</p>
+    <div class="modes" id="modes"></div>
+  </section>
+  <section class="sec">
+    <h2 data-i="diffH">Zorluk</h2>
+    <div class="diff" id="diffs"></div>
+    <p class="dnote" id="dnote"></p>
+  </section>
+  <section class="sec field" id="nickBox">
+    <label for="nick" data-i="nick">Takma adın</label>
+    <input id="nick" maxlength="16" autocomplete="nickname">
+  </section>
+  <div class="err" id="setErr" role="alert"></div>
+  <button class="pri go" id="bStart" data-i="start">Başla</button>
+</main>
+
+<main class="wrap hide" id="sJoin">
+  <section class="sec field">
+    <label for="nick2" data-i="nick">Takma adın</label>
+    <input id="nick2" maxlength="16" autocomplete="nickname">
+  </section>
+  <section class="sec field">
+    <label for="code" data-i="joinL">Arkadaşının oda kodu</label>
+    <input id="code" maxlength="5" style="text-transform:uppercase;letter-spacing:.3em;font-family:'Barlow Condensed';font-size:26px" placeholder="ABCDE" autocomplete="off">
+  </section>
+  <div class="err" id="joinErr" role="alert"></div>
+  <button class="pri go" id="bJoin" data-i="join">Katıl</button>
+</main>
+
+<style>
+.rules{display:grid;gap:10px;counter-reset:r;padding:0;margin:0;list-style:none}
+.rules li{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px 12px 56px;position:relative;counter-increment:r}
+.rules li::before{content:counter(r);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:8px;background:var(--x);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:20px}
+</style>
+<main class="wrap hide" id="sHow">
+  <section class="sec"><h2 data-i="mHow">Nasıl oynanır</h2></section>
+  <ol class="rules" id="rules"></ol>
+</main>
+
+<style>
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--board);color:var(--board-ink);border-radius:16px;padding:12px 16px}
+.pl{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-size:22px;font-weight:600;opacity:.5;transition:opacity .2s}
+.pl.on{opacity:1}.pl.r{justify-content:flex-end;text-align:right}
+.pl .mk{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.pl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mid{text-align:center}
+.mid .pts{font-family:"Barlow Condensed";font-weight:800;font-size:34px;line-height:1}
+.mid .clk{font-family:"Barlow Condensed";font-size:18px;color:#ffb38a;white-space:nowrap}
+.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.chip{font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--card)}
+.chip.d{background:var(--x);border-color:var(--x);color:#fff}
+.status{text-align:center;font-weight:600;min-height:1.5em;margin:8px 0}
+.status .code{font-family:"Barlow Condensed";font-size:30px;letter-spacing:.2em;background:var(--card);border:2px dashed var(--ink);border-radius:10px;padding:2px 12px;display:inline-block;margin:4px}
+.grid{display:grid;grid-template-columns:minmax(64px,.8fr) repeat(3,minmax(0,1fr));gap:6px;max-width:640px;width:100%;margin:0 auto}
+.hd{display:grid;place-items:center;text-align:center;padding:6px 4px;border-radius:10px;background:var(--card);border:2px solid var(--ink);min-height:64px;font-weight:600;font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.hd small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.hd .ab{font-family:"Barlow Condensed";font-weight:800;font-size:20px}
+.hd.el{border-style:dashed}
+.corner{background:transparent;border:0;font-family:"Barlow Condensed";font-weight:800;color:var(--x);font-size:20px}
+.cell{aspect-ratio:1;border-radius:12px;border:2px solid var(--ink);background:var(--floor);background-image:repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--line) 45%,transparent) 46px 48px);display:grid;place-items:center;padding:4px;text-align:center;min-height:0}
+.cell:not(:disabled):hover{background-color:color-mix(in srgb,var(--x) 14%,var(--floor))}
+.cell .big{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(34px,8vw,60px);line-height:1}
+.cell .who{font-size:12px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.cell.X{background:var(--x);color:#fff;border-color:var(--x)}
+.cell.O{background:var(--o);color:#fff;border-color:var(--o)}
+.cell.win{box-shadow:0 0 0 4px var(--ink) inset;animation:pop .5s ease}
+@keyframes pop{50%{transform:scale(1.06)}}
+.cell:disabled{cursor:default;opacity:1}
+.acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.log{max-width:640px;margin:12px auto 0;width:100%;font-size:14px;color:var(--mute);display:grid;gap:2px}
+.log b{color:var(--ink)}
+@media(max-width:600px){.hd{font-size:12px;min-height:54px}.hd .ab{font-size:16px}.pl{font-size:18px}.cell .who{font-size:10px}}
+</style>
+<main class="wrap hide" id="sGame">
+  <div class="score">
+    <div class="pl" id="pX"><span class="mk" style="background:var(--x)">X</span><span class="nm" id="nX">—</span></div>
+    <div class="mid"><div class="pts" id="pts">0 : 0</div><div class="clk" id="clk"></div></div>
+    <div class="pl r" id="pO"><span class="nm" id="nO">—</span><span class="mk" style="background:var(--o)">O</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  <div class="acts">
+    <button id="bPass" data-i="pass">Pas geç</button>
+    <button id="bAgain" class="pri hide" data-i="again">Rövanş</button>
+    <button id="bReveal" class="hide" data-i="reveal">Cevapları göster</button>
+  </div>
+  <div class="log" id="log"></div>
+</main>
+
+<style>
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:3px solid var(--ink);border-radius:18px 18px 0 0;padding:16px max(4vw,14px) calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.25);max-height:80vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .22s ease;z-index:5}
+.sheet.open{transform:none}
+.sheet .q{font-family:"Barlow Condensed";font-size:22px;font-weight:600;line-height:1.15}
+.sheet .q i{font-style:normal;color:var(--x)}
+.sheet input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:17px;background:var(--bg)}
+.sug{list-style:none;margin:0;padding:0;overflow:auto;display:grid;gap:4px}
+.sug button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;border-width:1px}
+.sug button span{color:var(--mute);font-size:13px;font-weight:500}
+.inner{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+.srow{display:flex;gap:8px;align-items:center}.srow .note{flex:1;font-size:13px;color:var(--mute)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sq">
+  <div class="inner">
+    <div class="q" id="sq"></div>
+    <input id="sIn" autocomplete="off" spellcheck="false">
+    <ul class="sug" id="sug"></ul>
+    <div class="srow"><span class="note" id="sNote"></span><button id="sClose" data-i="cancel">Vazgeç</button></div>
+  </div>
+</div>
+
+<script id="logic">
+{
+const POS={G:'Guard|Guard',F:'Forvet|Forward',C:'Pivot|Center'};
+const ACH={NC:'NBA şampiyonu|NBA champion',MVP:'NBA MVP|NBA MVP',AS:'NBA All-Star|NBA All-Star',ROY:'NBA Yılın Çaylağı|NBA Rookie of the Year',EC:'EuroLeague şampiyonu|EuroLeague champion',OG:'Olimpiyat altını|Olympic gold'};
+const ACH_TIER={NC:1,AS:1,EC:1,OG:2,ROY:2,MVP:3};
+const LG={NBA:"NBA'de oynadı|Played in the NBA",EL:"EuroLeague'de oynadı|Played in the EuroLeague"};
+const norm=s=>String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const pick=(s,i)=>{const a=String(s).split('|');return a[i]??a[0]};
+const L={P:[],cats:{},meta:null,byName:new Map()};
+L.norm=norm;
+function build(txt,meta){
+  const P=[];
+  for(const line of txt.split('\n')){if(!line.trim())continue;const[n,c,p,t,a,al,nb]=line.split('|');
+    const x={n:n.trim(),c,p:p||'',t:(t||'').split(' ').filter(Boolean),a:(a||'').split(' ').filter(Boolean),al:(al||'').split(';').filter(Boolean),nb:nb==='1'};
+    x.k=norm(x.n);x.ks=[x.k,...x.al.map(norm)];P.push(x)}
+  const T=meta.teams||{},N=meta.nations||{},cats={};
+  const add=(id,o)=>{cats[id]={id,...o,all:new Set(),nb:[]}};
+  for(const code in T)add('t:'+code,{k:'t',v:code,lg:T[code].lg,last:T[code].last||0});
+  for(const code in N)add('n:'+code,{k:'n',v:code});
+  for(const p in POS)add('p:'+p,{k:'p',v:p});
+  for(const a in ACH)add('a:'+a,{k:'a',v:a,lg:a==='EC'?'EL':'NBA'});
+  add('l:NBA',{k:'l',v:'NBA'});add('l:EL',{k:'l',v:'EL'});
+  const put=(id,i,nb)=>{const c=cats[id];if(c){c.all.add(i);if(nb)c.nb.push(i)}};
+  P.forEach((x,i)=>{x.i=i;for(const t of x.t)put('t:'+t,i,x.nb);put('n:'+x.c,i,x.nb);
+    for(const p of x.p)put('p:'+p,i,x.nb);for(const a of x.a)put('a:'+a,i,x.nb);
+    if(x.t.some(t=>t[0]!=='e'))put('l:NBA',i,x.nb);if(x.t.some(t=>t[0]==='e'))put('l:EL',i,x.nb)});
+  const yr=Math.max(...Object.values(T).map(t=>t.last||0),new Date().getFullYear()-1);
+  for(const id in cats){const c=cats[id],n=c.nb.length;
+    if(c.k==='t'&&c.lg==='NBA')c.tier=1;
+    else if(c.k==='t')c.tier=n>=120||(n>=60&&c.last>=yr-1)?1:n>=35?2:n>=12?3:0;
+    else if(c.k==='n')c.tier=n>=40?1:n>=15?2:n>=6?3:0;
+    else if(c.k==='a')c.tier=n>=5?ACH_TIER[c.v]:0;
+    else c.tier=n>=5?1:0}
+  L.P=P;L.cats=cats;L.meta=meta;L.byName=new Map(P.map(x=>[x.n,x]));L.TEAM=T;L.NAT=N}
+L.label=(id,li)=>{const c=L.cats[id];if(!c)return{full:'?'};
+  if(c.k==='t'){const t=L.TEAM[c.v];return{ab:t.ab,full:t.name,sub:t.lg==='NBA'?'NBA':'EuroLeague',el:t.lg!=='NBA'}}
+  if(c.k==='n'){const n=L.NAT[c.v]||{};return{full:(li?n.en:n.tr)||n.en||c.v,sub:li?'nationality':'milliyet'}}
+  if(c.k==='p')return{full:pick(POS[c.v],li),sub:li?'position':'pozisyon'};
+  if(c.k==='a')return{full:pick(ACH[c.v],li),sub:li?'achievement':'başarı'};
+  return{full:pick(LG[c.v],li),sub:li?'league':'lig'}};
+L.fits=(x,r,c)=>L.cats[r]&&L.cats[c]&&L.cats[r].all.has(x.i)&&L.cats[c].all.has(x.i);
+L.answers=(r,c)=>{const A=L.cats[r],B=L.cats[c];if(!A||!B)return[];const[s,b]=A.all.size<B.all.size?[A,B]:[B,A];
+  const out=[];for(const i of s.all)if(b.all.has(i))out.push(L.P[i]);out.sort((p,q)=>(q.nb-p.nb)||p.n.localeCompare(q.n));return out};
+function nbCount(r,c){const A=L.cats[r],B=L.cats[c];const[s,b]=A.nb.length<B.nb.length?[A,B]:[B,A];let n=0;for(const i of s.nb)if(b.all.has(i))n++;return n}
+/* oyun turleri: her taraf icin hangi kategori turleri */
+const isNBAteam=c=>c.k==='t'&&c.lg==='NBA',isELteam=c=>c.k==='t'&&c.lg==='EL',isTeam=c=>c.k==='t',isNat=c=>c.k==='n';
+L.MODES={
+  mix:{a:c=>c.k!=='l'||true,b:c=>true,mixed:true},
+  natclub:{a:isNat,b:isTeam,min:{easy:4,medium:3,hard:1}},
+  clubclub:{a:isTeam,b:isTeam},
+  nba:{a:c=>isNBAteam(c)||(c.k==='a'&&c.lg==='NBA'),b:c=>isNBAteam(c)||(c.k==='a'&&c.lg==='NBA'),maxSide:{a:1},hardMin:1,min:{easy:8,medium:5,hard:2}},
+  el:{a:c=>isELteam(c)||c.id==='a:EC',b:c=>isELteam(c)||c.id==='a:EC',maxSide:{a:1},hardMin:1},
+  nbanat:{a:isNat,b:isNBAteam,min:{easy:3,medium:2,hard:1}},
+  elnat:{a:isNat,b:isELteam,min:{easy:4,medium:3,hard:1}}};
+L.DIFF={easy:{tiers:[1],min:5,w:{1:1}},medium:{tiers:[1,2],min:3,w:{1:2,2:1}},hard:{tiers:[1,2,3],min:1,w:{1:1,2:1,3:1},hardMin:2}};
+const okPair=(a,b)=>{const A=L.cats[a],B=L.cats[b];if(a===b)return false;
+  if(A.k===B.k&&A.k!=='t')return false;
+  if(A.k==='l'&&B.k==='t'&&B.lg===A.v)return false;if(B.k==='l'&&A.k==='t'&&A.lg===B.v)return false;return true};
+L.makeGrid=function(mode='mix',diff='medium',relax=0){
+  const M=L.MODES[mode]||L.MODES.mix,D=L.DIFF[diff]||L.DIFF.medium,min=Math.max(1,((M.min&&M.min[diff])||D.min)-relax),hardMin=D.hardMin?(M.hardMin||D.hardMin):0;
+  const ok=c=>c.tier&&D.tiers.includes(c.tier);
+  const pool=f=>{const b=[];for(const id in L.cats){const c=L.cats[id];if(!ok(c)||!f(c))continue;
+    let w=D.w[c.tier]||1;if(M.mixed)w*=c.k==='t'?(c.lg==='EL'?4:3):c.k==='n'?2:c.k==='a'?2:1;for(let i=0;i<w;i++)b.push(id)}return b};
+  const pa=pool(M.a),pb=pool(M.b);if(!pa.length||!pb.length)return relax<4?L.makeGrid(mode,diff,relax+1):null;
+  const draw=(bag,n,taken)=>{const s=[];let guard=0;while(s.length<n&&guard++<200){const id=bag[Math.floor(Math.random()*bag.length)];if(!s.includes(id)&&!taken.includes(id))s.push(id)}return s.length===n?s:null};
+  for(let tries=0;tries<6000;tries++){
+    let rows=draw(pa,3,[]);if(!rows)continue;let cols=draw(pb,3,rows);if(!cols)continue;
+    const all=[...rows,...cols],k=i=>L.cats[i].k;
+    if(M.mixed){if(all.filter(i=>k(i)==='t').length<2)continue;
+      if(!all.some(i=>L.cats[i].lg==='EL'||i==='l:EL'))continue;
+      if(all.filter(i=>k(i)==='p').length>1||all.filter(i=>k(i)==='l').length>1||all.filter(i=>k(i)==='n').length>2||all.filter(i=>k(i)==='a').length>2)continue}
+    if(M.maxSide&&(rows.filter(i=>k(i)==='a').length>1||cols.filter(i=>k(i)==='a').length>1))continue;
+    if(hardMin&&relax<2&&all.filter(i=>L.cats[i].tier>=2).length<hardMin)continue;
+    if(mode==='nba'&&diff==='hard'&&relax<2){let small=0;for(const r of rows)for(const c of cols)if(okPair(r,c)&&nbCount(r,c)<=6)small++;if(small<3)continue}
+    let good=true;for(const r of rows){for(const c of cols){if(!okPair(r,c)||nbCount(r,c)<min||L.answers(r,c).length<2){good=false;break}}if(!good)break}
+    if(good)return Math.random()<.5?{rows,cols}:{rows:cols,cols:rows}}
+  if(relax<4)return L.makeGrid(mode,diff,relax+1);
+  return diff==='hard'?L.makeGrid(mode,'medium',0):diff==='medium'?L.makeGrid(mode,'easy',0):null};
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+L.winnerOf=cells=>{for(const Ln of LINES){const[a,b,c]=Ln.map(i=>cells[i]&&cells[i].s);if(a&&a===b&&b===c)return{s:a,line:Ln}}
+  return cells.every(Boolean)?{s:'draw',line:null}:null};
+L.search=(q,n=10)=>{const k=norm(q);if(k.length<2)return[];const parts=k.split(' ');const hit=[];
+  for(const x of L.P){if(x.ks.some(s=>s.includes(k)||parts.every(p=>s.split(' ').some(w=>w.startsWith(p)))))hit.push(x)}
+  hit.sort((a,b)=>(b.nb-a.nb)||(a.k.startsWith(k)?-1:0)-(b.k.startsWith(k)?-1:0)||a.n.length-b.n.length);return hit.slice(0,n)};
+L.ready=(async()=>{const[t,m]=await Promise.all([fetch('players.txt').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('meta.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
+  build(t,m);return true})();
+window.LOGIC=L;
+}
+</script>
+<script>
+{
+const L=window.LOGIC,$=id=>document.getElementById(id);
+const MODES=['mix','natclub','clubclub','nba','el','nbanat','elnat'];
+const TXT={
+tr:{heroP:'Her hücre iki ipucunu birleştirir. Sıran gelince ikisine de uyan oyuncuyu yaz, üç hücreyi yan yana dizen kazanır.',back:'‹ Menü',
+ mLocal:'Bu cihazda oyna',mLocalS:'Aynı telefonda sırayla, iki kişi',mCreate:'Online oda kur',mCreateS:'Kodu arkadaşına gönder, o da katılsın',mJoin:'Odaya katıl',mJoinS:'Arkadaşının verdiği 5 harfli kodla',mHow:'Nasıl oynanır',mHowS:'Kurallar ve ipuçları',
+ modeH:'Oyun türü',modeHint:'Izgaranın satır ve sütunlarında neler olacağını seç.',diffH:'Zorluk',nick:'Takma adın',start:'Başla',joinL:'Arkadaşının oda kodu',join:'Katıl',
+ pass:'Pas geç',again:'Rövanş',reveal:'Cevapları göster',cancel:'Vazgeç',
+ m_mix:['Karışık','Takım, ülke, başarı, hepsi bir arada'],m_natclub:['Ülke – Kulüp','Satırda ülke, sütunda kulüp'],m_clubclub:['Kulüp – Kulüp','İki kulüpte de oynamış oyuncu'],
+ m_nba:['Sadece NBA','NBA takımları ve NBA başarıları'],m_el:['Sadece EuroLeague','EuroLeague kulüpleri'],m_nbanat:['NBA – Ülke','Ülke ve NBA takımı'],m_elnat:['EuroLeague – Ülke','Ülke ve EuroLeague kulübü'],
+ d_easy:'Kolay',d_medium:'Orta',d_hard:'Zor',
+ dn_easy:'Büyük kulüpler ve tanıdık ipuçları. Her hücrenin en az 5 bilinen cevabı var.',dn_medium:'Kolaya yakın; orta büyüklükte kulüpler ve ülkeler de karışır.',dn_hard:'Eski ve artık olmayan kulüpler, seçici başarılar da çıkabilir. Basketbol takipçilerine göre.',
+ rules:['Izgaradaki her boş hücre, solundaki satır ipucunu ve üstündeki sütun ipucunu birleştirir.','Sıran gelince bir hücreye dokun ve iki ipucuna da uyan bir oyuncu yaz. Örneğin "Fenerbahçe" ve "Türk" için Melih Mahmutoğlu.','Doğru cevap hücreyi senin yapar. Yanlış cevap, pas ya da 40 saniyenin dolması sırayı rakibe geçirir.','Bir oyuncu aynı maçta bir kez kullanılabilir. Üç hücreyi yatay, dikey ya da çapraz dizen kazanır.','Maç bitince "Cevapları göster" ile her hücrenin olası cevaplarını görebilirsin.'],
+ needNick:'Önce bir takma ad yaz.',noOnline:'Online bağlantı kurulamadı. Bu cihazda oynayabilirsin.',noRoom:'Bu kodla bir oda yok.',full:'Oda dolu.',
+ cantWrite:'Bu oyunda hamle yazma iznin yok. Sayfanın sahibinden seni e-postanla Düzenleyici olarak eklemesini iste.',
+ noWriteLobby:'Online oynamak için sayfa sahibinin seni e-postanla Düzenleyici olarak eklemesi gerekiyor. Şimdilik bu cihazda oynayabilirsin.',
+ loading:'Oyuncular yükleniyor…',loadFail:'Oyuncu listesi yüklenemedi. Sayfayı yenile.',noGrid:'Bu tür ve zorlukla ızgara kurulamadı, başka bir seçim dene.',
+ src:(n,d)=>n.toLocaleString('tr')+' oyuncu · Veri: EuroLeague, Wikidata, Wikipedia · Güncelleme: '+d,
+ wait:'Rakip bekleniyor. Bu kodu arkadaşına gönder:',yourTurn:'Sıra sende! Bir hücre seç.',theirTurn:n=>n+' düşünüyor…',turnOf:n=>'Sıra: '+n,win:n=>n+' kazandı!',draw:'Berabere!',
+ ask:(a,b)=>'<i>'+a+'</i> ve <i>'+b+'</i> şartlarına uyan oyuncu?',typeMin:'En az 2 harf yaz.',none:'Eşleşen oyuncu yok.',used:'kullanıldı',
+ ok:(w,p)=>'<b>'+w+'</b>: '+p+' ✓',wrong:(w,p)=>'<b>'+w+'</b>: '+p+' — yanlış, sıra geçti',timeout:w=>'<b>'+w+'</b>: süre doldu',passed:w=>'<b>'+w+'</b>: pas geçti',sec:s=>s+' sn',
+ cellAns:n=>n+' olası cevap',x:'X oyuncusu',o:'O oyuncusu'},
+en:{heroP:'Each cell crosses two clues. On your turn, name a player who fits both. Line up three cells to win.',back:'‹ Menu',
+ mLocal:'Play on this device',mLocalS:'Two players taking turns on one phone',mCreate:'Create online room',mCreateS:'Send the code to a friend to join',mJoin:'Join a room',mJoinS:"With your friend's 5-letter code",mHow:'How to play',mHowS:'Rules and tips',
+ modeH:'Game type',modeHint:'Choose what goes on the rows and columns.',diffH:'Difficulty',nick:'Your nickname',start:'Start',joinL:"Your friend's room code",join:'Join',
+ pass:'Pass',again:'Rematch',reveal:'Show answers',cancel:'Cancel',
+ m_mix:['Mixed','Teams, countries, achievements'],m_natclub:['Country – Club','Countries on rows, clubs on columns'],m_clubclub:['Club – Club','Played for both clubs'],
+ m_nba:['NBA only','NBA teams and NBA achievements'],m_el:['EuroLeague only','EuroLeague clubs'],m_nbanat:['NBA – Country','Country and NBA team'],m_elnat:['EuroLeague – Country','Country and EuroLeague club'],
+ d_easy:'Easy',d_medium:'Medium',d_hard:'Hard',
+ dn_easy:'Big clubs and familiar clues. Every cell has at least 5 well-known answers.',dn_medium:'Close to easy; mid-sized clubs and countries join in.',dn_hard:'Old and defunct clubs and rarer achievements may appear. Made for basketball fans.',
+ rules:['Each empty cell crosses the row clue on its left and the column clue above it.','On your turn, tap a cell and name a player who fits both clues. For "Fenerbahçe" and "Turkish", Melih Mahmutoğlu works.','A correct answer claims the cell. A wrong answer, a pass or running out of 40 seconds hands the turn over.','Each player can be used once per game. Three cells in a row, column or diagonal wins.','After the game, "Show answers" lists possible answers for every cell.'],
+ needNick:'Type a nickname first.',noOnline:'Could not connect online. You can play on this device.',noRoom:'No room with this code.',full:'Room is full.',
+ cantWrite:"You can't make moves in this game. Ask the page owner to add you by email as an Editor.",
+ noWriteLobby:'To play online, the page owner must add you by email as an Editor. For now you can play on this device.',
+ loading:'Loading players…',loadFail:'Could not load the player list. Reload the page.',noGrid:'No grid fits this type and difficulty; try another choice.',
+ src:(n,d)=>n.toLocaleString('en')+' players · Data: EuroLeague, Wikidata, Wikipedia · Updated: '+d,
+ wait:'Waiting for an opponent. Send this code to your friend:',yourTurn:'Your turn! Pick a cell.',theirTurn:n=>n+' is thinking…',turnOf:n=>'Turn: '+n,win:n=>n+' wins!',draw:'Draw!',
+ ask:(a,b)=>'A player who fits <i>'+a+'</i> and <i>'+b+'</i>?',typeMin:'Type at least 2 letters.',none:'No matching player.',used:'used',
+ ok:(w,p)=>'<b>'+w+'</b>: '+p+' ✓',wrong:(w,p)=>'<b>'+w+'</b>: '+p+' — wrong, turn passes',timeout:w=>'<b>'+w+'</b>: time ran out',passed:w=>'<b>'+w+'</b>: passed',sec:s=>s+' s',
+ cellAns:n=>n+' possible answers',x:'Player X',o:'Player O'}};
+const TURN_MS=40000;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('potaco-lang')||'tr';
+const t=k=>TXT[lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cfg={mode:store.get('potaco-mode')||'mix',diff:store.get('potaco-diff')||'medium'},flow='local';
+let db=null,user=null,myId=null,mode=null,code=null,S=null,unsub=null,writing=Promise.resolve(),reveal=false,openCell=null,sentTimeout=-1,readOnly=false,canWrite=null,loaded=false;
+
+/* ---------- ekranlar ---------- */
+const SCREENS=['sHome','sSetup','sJoin','sHow','sGame'];
+function go(id){SCREENS.forEach(s=>$(s).classList.toggle('hide',s!==id));$('bBack').classList.toggle('hide',id==='sHome');$('bLogo').classList.toggle('hide',id!=='sHome');closeSheet();window.scrollTo(0,0)}
+function home(){if(unsub)unsub();unsub=null;S=null;mode=null;readOnly=false;go('sHome')}
+$('bBack').onclick=home;$('bLogo').onclick=home;
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>{const v=TXT[lang][e.dataset.i];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  renderSetup();$('rules').innerHTML=t('rules').map(r=>'<li>'+esc(r)+'</li>').join('');
+  if(loaded)$('src').textContent=t('src')(L.meta.players,L.meta.generated);if(S)render()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('potaco-lang',lang);applyLang()});
+function renderSetup(){
+  $('modes').innerHTML=MODES.map(m=>{const[a,b]=TXT[lang]['m_'+m];return'<button class="mode" data-m="'+m+'" aria-pressed="'+(cfg.mode===m)+'"><b>'+esc(a)+'</b><small>'+esc(b)+'</small></button>'}).join('');
+  $('diffs').innerHTML=['easy','medium','hard'].map(d=>'<button data-d="'+d+'" aria-pressed="'+(cfg.diff===d)+'">'+esc(t('d_'+d))+'</button>').join('');
+  $('dnote').textContent=t('dn_'+cfg.diff)}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;cfg.mode=b.dataset.m;store.set('potaco-mode',cfg.mode);renderSetup()});
+$('diffs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;cfg.diff=b.dataset.d;store.set('potaco-diff',cfg.diff);renderSetup()});
+const nickV=store.get('potaco-nick')||'';$('nick').value=nickV;$('nick2').value=nickV;
+function nick(inp,err){const n=$(inp).value.trim().slice(0,16);if(!n){$(err).textContent=t('needNick');$(inp).focus();return null}store.set('potaco-nick',n);return n}
+function needReady(){if(!loaded){$('homeErr').textContent=t('loading');return false}return true}
+$('mLocal').onclick=()=>{if(!needReady())return;flow='local';$('nickBox').classList.add('hide');$('setErr').textContent='';go('sSetup')};
+$('mCreate').onclick=()=>{if(!needReady())return;if(canWrite===false){$('homeErr').textContent=t('noWriteLobby');return}flow='online';$('nickBox').classList.remove('hide');$('setErr').textContent='';go('sSetup')};
+$('mJoin').onclick=()=>{if(!needReady())return;if(canWrite===false){$('homeErr').textContent=t('noWriteLobby');return}$('joinErr').textContent='';go('sJoin')};
+$('mHow').onclick=()=>go('sHow');
+
+/* ---------- oyun durumu ---------- */
+function fresh(prev,c){const g=L.makeGrid(c.mode,c.diff);if(!g)return null;const start=prev?(prev.starter==='X'?'O':'X'):'X';
+  return{grid:g,cfg:{mode:c.mode,diff:c.diff},cells:Array(9).fill(null),used:[],turn:start,starter:start,moveNo:0,deadline:Date.now()+TURN_MS,status:'playing',winner:null,line:null,log:[],
+   players:prev?prev.players:null,score:prev?prev.score:{X:0,O:0},created:Date.now()}}
+async function ready(){if(db)return true;try{db=await window.claude?.use('db');user=user||await window.claude?.use('user')}catch(e){db=null}
+  if(!db)return false;try{myId=user?await user.id():null}catch(e){}if(!myId){myId=store.get('potaco-id');if(!myId){myId='g'+Math.random().toString(36).slice(2,10);store.set('potaco-id',myId)}}return true}
+const ref=c=>db.doc('games/'+c);
+function write(patch,full){writing=writing.then(async()=>{try{full?await ref(code).set(patch):await ref(code).update(patch)}catch(e){if(e&&e.code==='invalid_argument'){readOnly=true;render()}else if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*600));try{full?await ref(code).set(patch):await ref(code).update(patch)}catch(_){}}}});return writing}
+function subscribe(){if(unsub)unsub();unsub=ref(code).onSnapshot(s=>{if(!s.exists)return;S=JSON.parse(JSON.stringify(s.data()));render()},()=>{})}
+$('bStart').onclick=async()=>{$('setErr').textContent='';
+  if(flow==='local'){const f=fresh(null,cfg);if(!f){$('setErr').textContent=t('noGrid');return}
+    mode='local';code=null;S=f;S.players={X:{id:'x',name:t('x')},O:{id:'o',name:t('o')}};reveal=false;go('sGame');render();return}
+  const n=nick('nick','setErr');if(!n)return;
+  if(!await ready()){$('setErr').textContent=t('noOnline');return}
+  const f=fresh(null,cfg);if(!f){$('setErr').textContent=t('noGrid');return}
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');
+  mode='online';S=f;S.players={X:{id:myId,name:n},O:null};S.status='waiting';reveal=false;
+  go('sGame');render();await write(S,true);subscribe()};
+$('bJoin').onclick=async()=>{$('joinErr').textContent='';const n=nick('nick2','joinErr');if(!n)return;const c=$('code').value.trim().toUpperCase();if(c.length!==5){$('code').focus();return}
+  if(!await ready()){$('joinErr').textContent=t('noOnline');return}
+  let s;try{s=await ref(c).get()}catch(e){$('joinErr').textContent=t('noOnline');return}
+  if(!s.exists){$('joinErr').textContent=t('noRoom');return}
+  const d=s.data();code=c;mode='online';reveal=false;
+  const mine=['X','O'].find(k=>d.players&&d.players[k]&&d.players[k].id===myId);
+  if(!mine){if(d.players&&d.players.O){$('joinErr').textContent=t('full');return}
+    S=JSON.parse(JSON.stringify(d));S.players.O={id:myId,name:n};S.status='playing';S.deadline=Date.now()+TURN_MS;
+    go('sGame');render();await write({players:{O:{id:myId,name:n}},status:'playing',deadline:S.deadline})}
+  else{S=JSON.parse(JSON.stringify(d));go('sGame');render()}
+  subscribe()};
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('bJoin').click()});
+
+const mySide=()=>mode==='local'?S.turn:(['X','O'].find(k=>S.players&&S.players[k]&&S.players[k].id===myId)||null);
+const canAct=()=>S&&S.status==='playing'&&!readOnly&&(mode==='local'||mySide()===S.turn);
+const other=s=>s==='X'?'O':'X';
+function commit(patch){Object.assign(S,patch);render();if(mode==='online')write(patch)}
+function next(base,entry){return{turn:other(S.turn),moveNo:S.moveNo+1,deadline:Date.now()+TURN_MS,log:[entry,...(S.log||[])].slice(0,12),...base}}
+function answer(cell,name){if(!canAct()||S.cells[cell])return;const r=S.grid.rows[Math.floor(cell/3)],c=S.grid.cols[cell%3],p=L.byName.get(name);if(!p)return;
+  const side=S.turn;
+  if(S.used.includes(name)||!L.fits(p,r,c)){commit(next({},{k:'wrong',s:side,p:name}));return}
+  const cells=S.cells.slice();cells[cell]={s:side,p:name};const used=[...S.used,name];const w=L.winnerOf(cells);
+  const patch=next({cells,used},{k:'ok',s:side,p:name});
+  if(w){patch.status='over';patch.winner=w.s;patch.line=w.line;patch.turn=side;if(w.s!=='draw')patch.score={...S.score,[w.s]:(S.score[w.s]||0)+1}}
+  commit(patch)}
+$('bPass').onclick=()=>{if(canAct())commit(next({},{k:'pass',s:S.turn}))};
+$('bAgain').onclick=()=>{const f=fresh(S,S.cfg||cfg);if(!f)return;f.players=S.players;reveal=false;S=f;render();if(mode==='online')write(f,true)};
+$('bReveal').onclick=()=>{reveal=!reveal;render()};
+setInterval(()=>{if(!S||S.status!=='playing')return;const left=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));$('clk').textContent=t('sec')(left);
+  if(Date.now()>S.deadline+1200&&sentTimeout!==S.moveNo&&!readOnly&&(mode==='local'||mySide())){sentTimeout=S.moveNo;if(openCell!==null&&canAct())closeSheet();
+    const patch=next({},{k:'timeout',s:S.turn});Object.assign(S,patch);render();if(mode==='online')write(patch)}},500);
+
+/* ---------- cevap paneli ---------- */
+function openSheet(i){openCell=i;const li=lang==='en'?1:0,r=L.label(S.grid.rows[Math.floor(i/3)],li),c=L.label(S.grid.cols[i%3],li);
+  $('sq').innerHTML=t('ask')(esc(r.full),esc(c.full));$('sIn').value='';$('sug').innerHTML='';$('sNote').textContent=t('typeMin');
+  $('sheet').classList.add('open');setTimeout(()=>$('sIn').focus(),60)}
+function closeSheet(){openCell=null;$('sheet').classList.remove('open')}
+$('sClose').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('sIn').addEventListener('input',()=>{const q=$('sIn').value,res=L.search(q,10);
+  $('sNote').textContent=L.norm(q).length<2?t('typeMin'):res.length?'':t('none');
+  $('sug').innerHTML=res.map(p=>'<li><button data-n="'+esc(p.n)+'">'+esc(p.n)+' <span>'+esc(S.used.includes(p.n)?t('used'):p.c)+'</span></button></li>').join('')});
+$('sIn').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('sug').querySelector('button');if(b)b.click()}});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||openCell===null)return;const i=openCell;closeSheet();answer(i,b.dataset.n)});
+
+/* ---------- cizim ---------- */
+function hd(id){const l=L.label(id,lang==='en'?1:0);return'<div class="hd'+(l.el?' el':'')+'">'+(l.ab?'<div><span class="ab">'+esc(l.ab)+'</span><small>'+esc(l.full)+'</small></div>':'<div>'+esc(l.full)+'<small>'+esc(l.sub)+'</small></div>')+'</div>'}
+function render(){if(!S)return;const nm=k=>S.players&&S.players[k]?S.players[k].name:'…';
+  $('nX').textContent=nm('X');$('nO').textContent=nm('O');$('pts').textContent=(S.score.X||0)+' : '+(S.score.O||0);
+  $('pX').classList.toggle('on',S.status!=='waiting'&&S.turn==='X');$('pO').classList.toggle('on',S.status!=='waiting'&&S.turn==='O');
+  const c=S.cfg||{mode:'mix',diff:'medium'};$('chips').innerHTML='<span class="chip">'+esc((TXT[lang]['m_'+c.mode]||TXT[lang].m_mix)[0])+'</span><span class="chip d">'+esc(t('d_'+c.diff))+'</span>';
+  const st=$('status');
+  if(readOnly)st.textContent=t('cantWrite');
+  else if(S.status==='waiting')st.innerHTML=esc(t('wait'))+'<br><span class="code">'+esc(code)+'</span>';
+  else if(S.status==='over')st.textContent=S.winner==='draw'?t('draw'):t('win')(nm(S.winner));
+  else if(mode==='local')st.textContent=t('turnOf')(nm(S.turn));
+  else st.textContent=mySide()===S.turn?t('yourTurn'):t('theirTurn')(nm(S.turn));
+  if(S.status!=='playing')$('clk').textContent='';
+  let h='<div class="hd corner">XOX</div>'+S.grid.cols.map(hd).join('');
+  for(let r=0;r<3;r++){h+=hd(S.grid.rows[r]);for(let cc=0;cc<3;cc++){const i=r*3+cc,v=S.cells[i],win=S.line&&S.line.includes(i);
+    if(v)h+='<button class="cell '+v.s+(win?' win':'')+'" disabled aria-label="'+esc(v.s+' '+v.p)+'"><div><div class="big">'+v.s+'</div><div class="who">'+esc(v.p)+'</div></div></button>';
+    else{const n=L.answers(S.grid.rows[r],S.grid.cols[cc]);const inner=reveal?'<div class="who">'+n.slice(0,4).map(p=>esc(p.n)).join('<br>')+(n.length>4?'<br>+'+(n.length-4):'')+'</div>':'';
+      h+='<button class="cell" data-c="'+i+'"'+(canAct()?'':' disabled')+' aria-label="'+esc(t('cellAns')(n.length))+'">'+inner+'</button>'}}}
+  $('grid').innerHTML=h;
+  $('bPass').classList.toggle('hide',S.status!=='playing');$('bPass').disabled=!canAct();
+  $('bAgain').classList.toggle('hide',S.status!=='over'||readOnly);$('bReveal').classList.toggle('hide',S.status!=='over');
+  $('log').innerHTML=(S.log||[]).slice(0,6).map(e=>'<div>'+(e.k==='ok'?t('ok')(esc(nm(e.s)),esc(e.p)):e.k==='wrong'?t('wrong')(esc(nm(e.s)),esc(e.p)):e.k==='timeout'?t('timeout')(esc(nm(e.s))):t('passed')(esc(nm(e.s))))+'</div>').join('')}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cell[data-c]');if(b&&canAct())openSheet(+b.dataset.c)});
+
+applyLang();go('sHome');$('homeErr').textContent=t('loading');
+L.ready.then(()=>{loaded=true;$('homeErr').textContent='';$('src').textContent=t('src')(L.meta.players,L.meta.generated);checkWrite()})
+ .catch(()=>{$('homeErr').textContent=t('loadFail')});
+async function checkWrite(){try{user=await window.claude?.use('user');canWrite=user&&user.can?await user.can('data.write'):null}catch(e){}}
+}
+</script>
+</body>
+</html>
