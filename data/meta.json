@@ -1,0 +1,1057 @@
+{
+ "generated": "2026-12-08 10:40 UTC",
+ "players": 7189,
+ "notable": 3104,
+ "teams": {
+  "ATL": {
+   "ab": "ATL",
+   "name": "Atlanta Hawks",
+   "lg": "NBA"
+  },
+  "BOS": {
+   "ab": "BOS",
+   "name": "Boston Celtics",
+   "lg": "NBA"
+  },
+  "BKN": {
+   "ab": "BKN",
+   "name": "Brooklyn Nets",
+   "lg": "NBA"
+  },
+  "CHA": {
+   "ab": "CHA",
+   "name": "Charlotte Hornets",
+   "lg": "NBA"
+  },
+  "CHI": {
+   "ab": "CHI",
+   "name": "Chicago Bulls",
+   "lg": "NBA"
+  },
+  "CLE": {
+   "ab": "CLE",
+   "name": "Cleveland Cavaliers",
+   "lg": "NBA"
+  },
+  "DAL": {
+   "ab": "DAL",
+   "name": "Dallas Mavericks",
+   "lg": "NBA"
+  },
+  "DEN": {
+   "ab": "DEN",
+   "name": "Denver Nuggets",
+   "lg": "NBA"
+  },
+  "DET": {
+   "ab": "DET",
+   "name": "Detroit Pistons",
+   "lg": "NBA"
+  },
+  "GSW": {
+   "ab": "GSW",
+   "name": "Golden State Warriors",
+   "lg": "NBA"
+  },
+  "HOU": {
+   "ab": "HOU",
+   "name": "Houston Rockets",
+   "lg": "NBA"
+  },
+  "IND": {
+   "ab": "IND",
+   "name": "Indiana Pacers",
+   "lg": "NBA"
+  },
+  "LAC": {
+   "ab": "LAC",
+   "name": "Los Angeles Clippers",
+   "lg": "NBA"
+  },
+  "LAL": {
+   "ab": "LAL",
+   "name": "Los Angeles Lakers",
+   "lg": "NBA"
+  },
+  "MEM": {
+   "ab": "MEM",
+   "name": "Memphis Grizzlies",
+   "lg": "NBA"
+  },
+  "MIA": {
+   "ab": "MIA",
+   "name": "Miami Heat",
+   "lg": "NBA"
+  },
+  "MIL": {
+   "ab": "MIL",
+   "name": "Milwaukee Bucks",
+   "lg": "NBA"
+  },
+  "MIN": {
+   "ab": "MIN",
+   "name": "Minnesota Timberwolves",
+   "lg": "NBA"
+  },
+  "NOP": {
+   "ab": "NOP",
+   "name": "New Orleans Pelicans",
+   "lg": "NBA"
+  },
+  "NYK": {
+   "ab": "NYK",
+   "name": "New York Knicks",
+   "lg": "NBA"
+  },
+  "OKC": {
+   "ab": "OKC",
+   "name": "Oklahoma City Thunder",
+   "lg": "NBA"
+  },
+  "ORL": {
+   "ab": "ORL",
+   "name": "Orlando Magic",
+   "lg": "NBA"
+  },
+  "PHI": {
+   "ab": "PHI",
+   "name": "Philadelphia 76ers",
+   "lg": "NBA"
+  },
+  "PHX": {
+   "ab": "PHX",
+   "name": "Phoenix Suns",
+   "lg": "NBA"
+  },
+  "POR": {
+   "ab": "POR",
+   "name": "Portland Trail Blazers",
+   "lg": "NBA"
+  },
+  "SAC": {
+   "ab": "SAC",
+   "name": "Sacramento Kings",
+   "lg": "NBA"
+  },
+  "SAS": {
+   "ab": "SAS",
+   "name": "San Antonio Spurs",
+   "lg": "NBA"
+  },
+  "TOR": {
+   "ab": "TOR",
+   "name": "Toronto Raptors",
+   "lg": "NBA"
+  },
+  "UTA": {
+   "ab": "UTA",
+   "name": "Utah Jazz",
+   "lg": "NBA"
+  },
+  "WAS": {
+   "ab": "WAS",
+   "name": "Washington Wizards",
+   "lg": "NBA"
+  },
+  "eVIR": {
+   "ab": "VIR",
+   "name": "Virtus Bologna",
+   "lg": "EL"
+  },
+  "ePAO": {
+   "ab": "PBC",
+   "name": "PAOK",
+   "lg": "EL"
+  },
+  "eLJU": {
+   "ab": "UOL",
+   "name": "Union Olimpija",
+   "lg": "EL"
+  },
+  "eFOR": {
+   "ab": "FOR",
+   "name": "Climamio Bologna",
+   "lg": "EL"
+  },
+  "eBUD": {
+   "ab": "BUD",
+   "name": "Buducnost VOLI",
+   "lg": "EL"
+  },
+  "eOVA": {
+   "ab": "OVA",
+   "name": "Ovarense Aerosoles",
+   "lg": "EL"
+  },
+  "eBAR": {
+   "ab": "BAR",
+   "name": "FC Barcelona",
+   "lg": "EL"
+  },
+  "eJER": {
+   "ab": "HAP",
+   "name": "Hapoel Jerusalem",
+   "lg": "EL"
+  },
+  "eZAL": {
+   "ab": "ZAL",
+   "name": "Zalgiris",
+   "lg": "EL"
+  },
+  "eLON": {
+   "ab": "LON",
+   "name": "London Towers",
+   "lg": "EL"
+  },
+  "ePET": {
+   "ab": "PET",
+   "name": "St Petersburg Lions",
+   "lg": "EL"
+  },
+  "eLUG": {
+   "ab": "LUG",
+   "name": "Lugano Snakes",
+   "lg": "EL"
+  },
+  "eCHA": {
+   "ab": "CHA",
+   "name": "Spirou Charleroi",
+   "lg": "EL"
+  },
+  "eTRE": {
+   "ab": "TRE",
+   "name": "Benetton Basket",
+   "lg": "EL"
+  },
+  "ePER": {
+   "ab": "PER",
+   "name": "Peristeri",
+   "lg": "EL"
+  },
+  "eAEK": {
+   "ab": "AEK",
+   "name": "AEK Athens",
+   "lg": "EL"
+  },
+  "eVER": {
+   "ab": "VER",
+   "name": "Muller Verona",
+   "lg": "EL"
+  },
+  "eBAS": {
+   "ab": "KBA",
+   "name": "Baskonia",
+   "lg": "EL"
+  },
+  "eOLY": {
+   "ab": "OLY",
+   "name": "Olympiacos",
+   "lg": "EL"
+  },
+  "eEST": {
+   "ab": "EST",
+   "name": "Adecco Estudiantes",
+   "lg": "EL"
+  },
+  "eMAD": {
+   "ab": "RMB",
+   "name": "Real Madrid",
+   "lg": "EL"
+  },
+  "eFRA": {
+   "ab": "FRA",
+   "name": "Opel Skyliners",
+   "lg": "EL"
+  },
+  "eCIB": {
+   "ab": "CIB",
+   "name": "Cibona Zagreb",
+   "lg": "EL"
+  },
+  "eZAD": {
+   "ab": "ZAD",
+   "name": "Zadar",
+   "lg": "EL"
+  },
+  "eULK": {
+   "ab": "FBT",
+   "name": "Fenerbahce",
+   "lg": "EL"
+  },
+  "ePEM": {
+   "ab": "PEM",
+   "name": "Ural Great",
+   "lg": "EL"
+  },
+  "eCSK": {
+   "ab": "CSK",
+   "name": "CSKA Moscow",
+   "lg": "EL"
+  },
+  "eWRO": {
+   "ab": "WKS",
+   "name": "Idea Slask",
+   "lg": "EL"
+  },
+  "eMES": {
+   "ab": "MES",
+   "name": "Krka Novo Mesto",
+   "lg": "EL"
+  },
+  "ePES": {
+   "ab": "PES",
+   "name": "Scavolini Pesaro",
+   "lg": "EL"
+  },
+  "eASV": {
+   "ab": "ASV",
+   "name": "LDLC ASVEL",
+   "lg": "EL"
+  },
+  "eOOS": {
+   "ab": "OOS",
+   "name": "Telindus Oostend",
+   "lg": "EL"
+  },
+  "eBER": {
+   "ab": "BER",
+   "name": "ALBA",
+   "lg": "EL"
+  },
+  "eTEL": {
+   "ab": "MTA",
+   "name": "Maccabi",
+   "lg": "EL"
+  },
+  "ePAR": {
+   "ab": "PAR",
+   "name": "Partizan",
+   "lg": "EL"
+  },
+  "eMAL": {
+   "ab": "UNI",
+   "name": "Unicaja",
+   "lg": "EL"
+  },
+  "ePAU": {
+   "ab": "PAU",
+   "name": "Pau-Orthez",
+   "lg": "EL"
+  },
+  "ePAN": {
+   "ab": "PAO",
+   "name": "Panathinaikos",
+   "lg": "EL"
+  },
+  "eIST": {
+   "ab": "EFS",
+   "name": "Anadolu Efes",
+   "lg": "EL"
+  },
+  "eSIE": {
+   "ab": "MPS",
+   "name": "Montepaschi",
+   "lg": "EL"
+  },
+  "ePAM": {
+   "ab": "VBC",
+   "name": "Valencia",
+   "lg": "EL"
+  },
+  "eROM": {
+   "ab": "ROM",
+   "name": "Lottomatica",
+   "lg": "EL"
+  },
+  "eSOP": {
+   "ab": "PRO",
+   "name": "Asseco Prokom",
+   "lg": "EL"
+  },
+  "eBAM": {
+   "ab": "BRO",
+   "name": "Brose Bamberg",
+   "lg": "EL"
+  },
+  "eLIE": {
+   "ab": "LRY",
+   "name": "Lietuvos Rytas",
+   "lg": "EL"
+  },
+  "eSTR": {
+   "ab": "SIG",
+   "name": "Strasbourg",
+   "lg": "EL"
+  },
+  "eMIL": {
+   "ab": "MIL",
+   "name": "Milan",
+   "lg": "EL"
+  },
+  "eDYN": {
+   "ab": "DYN",
+   "name": "Dynamo Moscow",
+   "lg": "EL"
+  },
+  "eCOL": {
+   "ab": "COL",
+   "name": "RheinEnergie",
+   "lg": "EL"
+  },
+  "eNAP": {
+   "ab": "NAP",
+   "name": "Eldo Napoli",
+   "lg": "EL"
+  },
+  "eJOV": {
+   "ab": "CJB",
+   "name": "DKV Joventut",
+   "lg": "EL"
+  },
+  "eARI": {
+   "ab": "ARI",
+   "name": "Aris",
+   "lg": "EL"
+  },
+  "eLEM": {
+   "ab": "LMS",
+   "name": "Le Mans",
+   "lg": "EL"
+  },
+  "eROA": {
+   "ab": "ROA",
+   "name": "Chorale Roanne",
+   "lg": "EL"
+  },
+  "eNAN": {
+   "ab": "SLU",
+   "name": "SLUC Nancy",
+   "lg": "EL"
+  },
+  "eNIO": {
+   "ab": "PNI",
+   "name": "Panionios",
+   "lg": "EL"
+  },
+  "eAVE": {
+   "ab": "AVE",
+   "name": "Air Avellino",
+   "lg": "EL"
+  },
+  "eMAR": {
+   "ab": "MAR",
+   "name": "Maroussi",
+   "lg": "EL"
+  },
+  "eOLD": {
+   "ab": "EWE",
+   "name": "EWE Baskets",
+   "lg": "EL"
+  },
+  "eORL": {
+   "ab": "ORL",
+   "name": "Entente Orleanaise",
+   "lg": "EL"
+  },
+  "eKHI": {
+   "ab": "KHI",
+   "name": "Khimki",
+   "lg": "EL"
+  },
+  "eCHO": {
+   "ab": "CHO",
+   "name": "Cholet Basket",
+   "lg": "EL"
+  },
+  "eCTU": {
+   "ab": "CTU",
+   "name": "Mapooro Cantu",
+   "lg": "EL"
+  },
+  "eGAL": {
+   "ab": "GSO",
+   "name": "Galatasaray",
+   "lg": "EL"
+  },
+  "eZAG": {
+   "ab": "ZAG",
+   "name": "Zagreb",
+   "lg": "EL"
+  },
+  "eBIL": {
+   "ab": "BIL",
+   "name": "Bilbao Basket",
+   "lg": "EL"
+  },
+  "eUNK": {
+   "ab": "UNK",
+   "name": "UNICS Kazan",
+   "lg": "EL"
+  },
+  "eCHL": {
+   "ab": "ELA",
+   "name": "Elan Chalon-Sur-Saone",
+   "lg": "EL"
+  },
+  "eBES": {
+   "ab": "BJK",
+   "name": "Besiktas",
+   "lg": "EL"
+  },
+  "eCED": {
+   "ab": "CED",
+   "name": "Cedevita Zagreb",
+   "lg": "EL"
+  },
+  "eNIK": {
+   "ab": "BUD",
+   "name": "Budivelnik Kiev",
+   "lg": "EL"
+  },
+  "eGSS": {
+   "ab": "ZGA",
+   "name": "Zielona Gora",
+   "lg": "EL"
+  },
+  "eMUN": {
+   "ab": "BAY",
+   "name": "Bayern Munich",
+   "lg": "EL"
+  },
+  "eRED": {
+   "ab": "CZV",
+   "name": "Crvena Zvezda",
+   "lg": "EL"
+  },
+  "eTIV": {
+   "ab": "LOK",
+   "name": "Lokomotiv Kuban",
+   "lg": "EL"
+  },
+  "eNTR": {
+   "ab": "NAN",
+   "name": "JSF Nanterre",
+   "lg": "EL"
+  },
+  "eLMG": {
+   "ab": "LIM",
+   "name": "Limoges CSP",
+   "lg": "EL"
+  },
+  "eKLA": {
+   "ab": "NEP",
+   "name": "Neptunas",
+   "lg": "EL"
+  },
+  "eNOV": {
+   "ab": "NIZ",
+   "name": "Nizhny Novgorod",
+   "lg": "EL"
+  },
+  "eSAS": {
+   "ab": "DSS",
+   "name": "Dinamo Sassari",
+   "lg": "EL"
+  },
+  "eZGO": {
+   "ab": "TUR",
+   "name": "Turow Zgorzelec",
+   "lg": "EL"
+  },
+  "eKSK": {
+   "ab": "KSK",
+   "name": "Pinar Karsiyaka",
+   "lg": "EL"
+  },
+  "eDAR": {
+   "ab": "DTI",
+   "name": "Darussafaka Tekfen",
+   "lg": "EL"
+  },
+  "eCAN": {
+   "ab": "HGC",
+   "name": "Gran Canaria",
+   "lg": "EL"
+  },
+  "eDYR": {
+   "ab": "ZEN",
+   "name": "Zenit St Petersburg",
+   "lg": "EL"
+  },
+  "eMCO": {
+   "ab": "ASM",
+   "name": "Monaco",
+   "lg": "EL"
+  },
+  "ePRS": {
+   "ab": "PBB",
+   "name": "Paris",
+   "lg": "EL"
+  },
+  "eHTA": {
+   "ab": "HTA",
+   "name": "Hapoel TLV",
+   "lg": "EL"
+  },
+  "eDUB": {
+   "ab": "DUB",
+   "name": "Dubai",
+   "lg": "EL"
+  }
+ },
+ "nations": {
+  "POL": {
+   "en": "Poland",
+   "tr": "Polonya"
+  },
+  "CAN": {
+   "en": "Canada",
+   "tr": "Kanada"
+  },
+  "ALG": {
+   "en": "Algeria",
+   "tr": "Cezayir"
+  },
+  "JPN": {
+   "en": "Japan",
+   "tr": "Japonya"
+  },
+  "LTU": {
+   "en": "Lithuania",
+   "tr": "Litvanya"
+  },
+  "NOR": {
+   "en": "Norway",
+   "tr": "Norveç"
+  },
+  "SUI": {
+   "en": "Switzerland",
+   "tr": "İsviçre"
+  },
+  "IRL": {
+   "en": "Ireland",
+   "tr": "İrlanda"
+  },
+  "CHI": {
+   "en": "Chile",
+   "tr": "Şili"
+  },
+  "AUT": {
+   "en": "Austria",
+   "tr": "Avusturya"
+  },
+  "GRE": {
+   "en": "Greece",
+   "tr": "Yunanistan"
+  },
+  "TUR": {
+   "en": "Turkey",
+   "tr": "Türkiye"
+  },
+  "HUN": {
+   "en": "Hungary",
+   "tr": "Macaristan"
+  },
+  "ESP": {
+   "en": "Spain",
+   "tr": "İspanya"
+  },
+  "SPA": {
+   "en": "Spain",
+   "tr": "İspanya"
+  },
+  "USA": {
+   "en": "United States",
+   "tr": "Amerika Birleşik Devletleri"
+  },
+  "POR": {
+   "en": "Portugal",
+   "tr": "Portekiz"
+  },
+  "BRN": {
+   "en": "Bahrain",
+   "tr": "Bahreyn"
+  },
+  "ARM": {
+   "en": "Armenia",
+   "tr": "Ermenistan"
+  },
+  "NED": {
+   "en": "Netherlands",
+   "tr": "Hollanda"
+  },
+  "BEL": {
+   "en": "Belgium",
+   "tr": "Belçika"
+  },
+  "SRB": {
+   "en": "Serbia",
+   "tr": "Sırbistan"
+  },
+  "URU": {
+   "en": "Uruguay",
+   "tr": "Uruguay"
+  },
+  "LUX": {
+   "en": "Luxembourg",
+   "tr": "Lüksemburg"
+  },
+  "AUS": {
+   "en": "Australia",
+   "tr": "Avustralya"
+  },
+  "FIN": {
+   "en": "Finland",
+   "tr": "Finlandiya"
+  },
+  "SWE": {
+   "en": "Sweden",
+   "tr": "İsveç"
+  },
+  "MEX": {
+   "en": "Mexico",
+   "tr": "Meksika"
+  },
+  "ARG": {
+   "en": "Argentina",
+   "tr": "Arjantin"
+  },
+  "DEN": {
+   "en": "Denmark",
+   "tr": "Danimarka"
+  },
+  "ITA": {
+   "en": "Italy",
+   "tr": "İtalya"
+  },
+  "GHA": {
+   "en": "Ghana",
+   "tr": "Gana"
+  },
+  "FRA": {
+   "en": "France",
+   "tr": "Fransa"
+  },
+  "CHA": {
+   "en": "Chad",
+   "tr": "Çad"
+  },
+  "GBR": {
+   "en": "United Kingdom",
+   "tr": "Birleşik Krallık"
+  },
+  "NZL": {
+   "en": "New Zealand",
+   "tr": "Yeni Zelanda"
+  },
+  "CHN": {
+   "en": "People's Republic of China",
+   "tr": "Çin Halk Cumhuriyeti"
+  },
+  "BRA": {
+   "en": "Brazil",
+   "tr": "Brezilya"
+  },
+  "QAT": {
+   "en": "Qatar",
+   "tr": "Katar"
+  },
+  "RUS": {
+   "en": "Russia",
+   "tr": "Rusya"
+  },
+  "GER": {
+   "en": "Germany",
+   "tr": "Almanya"
+  },
+  "SYR": {
+   "en": "Syria",
+   "tr": "Suriye"
+  },
+  "UKR": {
+   "en": "Ukraine",
+   "tr": "Ukrayna"
+  },
+  "EST": {
+   "en": "Estonia",
+   "tr": "Estonya"
+  },
+  "LAT": {
+   "en": "Latvia",
+   "tr": "Letonya"
+  },
+  "BLR": {
+   "en": "Belarus",
+   "tr": "Belarus"
+  },
+  "ISL": {
+   "en": "Iceland",
+   "tr": "İzlanda"
+  },
+  "SVK": {
+   "en": "Slovakia",
+   "tr": "Slovakya"
+  },
+  "MLI": {
+   "en": "Mali",
+   "tr": "Mali"
+  },
+  "VEN": {
+   "en": "Venezuela",
+   "tr": "Venezuela"
+  },
+  "GUY": {
+   "en": "Guyana",
+   "tr": "Guyana"
+  },
+  "ANG": {
+   "en": "Angola",
+   "tr": "Angola"
+  },
+  "SLO": {
+   "en": "Slovenia",
+   "tr": "Slovenya"
+  },
+  "CZE": {
+   "en": "Czech Republic",
+   "tr": "Çekya"
+  },
+  "TTO": {
+   "en": "Trinidad and Tobago",
+   "tr": "Trinidad ve Tobago"
+  },
+  "KOR": {
+   "en": "South Korea",
+   "tr": "Güney Kore"
+  },
+  "BOL": {
+   "en": "Bolivia",
+   "tr": "Bolivya"
+  },
+  "COL": {
+   "en": "Colombia",
+   "tr": "Kolombiya"
+  },
+  "CAF": {
+   "en": "Central African Republic",
+   "tr": "Orta Afrika Cumhuriyeti"
+  },
+  "BUL": {
+   "en": "Bulgaria",
+   "tr": "Bulgaristan"
+  },
+  "MKD": {
+   "en": "North Macedonia",
+   "tr": "Kuzey Makedonya"
+  },
+  "JAM": {
+   "en": "Jamaica",
+   "tr": "Jamaika"
+  },
+  "ROU": {
+   "en": "Romania",
+   "tr": "Romanya"
+  },
+  "PHI": {
+   "en": "Philippines",
+   "tr": "Filipinler"
+  },
+  "TAN": {
+   "en": "Tanzania",
+   "tr": "Tanzanya"
+  },
+  "TUN": {
+   "en": "Tunisia",
+   "tr": "Tunus"
+  },
+  "CRO": {
+   "en": "Croatia",
+   "tr": "Hırvatistan"
+  },
+  "AZE": {
+   "en": "Azerbaijan",
+   "tr": "Azerbaycan"
+  },
+  "AND": {
+   "en": "Andorra",
+   "tr": "Andorra"
+  },
+  "SSD": {
+   "en": "South Sudan",
+   "tr": "Güney Sudan"
+  },
+  "BAH": {
+   "en": "The Bahamas",
+   "tr": "Bahamalar"
+  },
+  "BIH": {
+   "en": "Bosnia and Herzegovina",
+   "tr": "Bosna Hersek"
+  },
+  "DMA": {
+   "en": "Dominica",
+   "tr": "Dominika"
+  },
+  "ALB": {
+   "en": "Albania",
+   "tr": "Arnavutluk"
+  },
+  "CYP": {
+   "en": "Cyprus",
+   "tr": "Kıbrıs"
+  },
+  "DOM": {
+   "en": "Dominican Republic",
+   "tr": "Dominik Cumhuriyeti"
+  },
+  "BUR": {
+   "en": "Burkina Faso",
+   "tr": "Burkina Faso"
+  },
+  "GEO": {
+   "en": "Georgia",
+   "tr": "Gürcistan"
+  },
+  "MNE": {
+   "en": "Montenegro",
+   "tr": "Karadağ"
+  },
+  "IRI": {
+   "en": "Iran",
+   "tr": "İran"
+  },
+  "ISR": {
+   "en": "Israel",
+   "tr": "İsrail"
+  },
+  "COD": {
+   "en": "Democratic Republic of the Congo",
+   "tr": "Kongo Demokratik Cumhuriyeti"
+  },
+  "CGO": {
+   "en": "Republic of the Congo",
+   "tr": "Kongo"
+  },
+  "HAI": {
+   "en": "Haiti",
+   "tr": "Haiti"
+  },
+  "JOR": {
+   "en": "Jordan",
+   "tr": "Ürdün"
+  },
+  "SMR": {
+   "en": "San Marino",
+   "tr": "San Marino"
+  },
+  "CUB": {
+   "en": "Cuba",
+   "tr": "Küba"
+  },
+  "PAN": {
+   "en": "Panama",
+   "tr": "Panama"
+  },
+  "YUG": {
+   "en": "Yugoslavia",
+   "tr": "Yugoslavya"
+  },
+  "SCG": {
+   "en": "Serbia and Montenegro",
+   "tr": "Sırbistan-Karadağ"
+  },
+  "GUI": {
+   "en": "Guinea",
+   "tr": "Gine"
+  },
+  "GAB": {
+   "en": "Gabon",
+   "tr": "Gabon"
+  },
+  "LBN": {
+   "en": "Lebanon",
+   "tr": "Lübnan"
+  },
+  "CMR": {
+   "en": "Cameroon",
+   "tr": "Kamerun"
+  },
+  "CPV": {
+   "en": "Cape Verde",
+   "tr": "Cabo Verde"
+  },
+  "CIV": {
+   "en": "Ivory Coast",
+   "tr": "Fildişi Sahili"
+  },
+  "LBA": {
+   "en": "Libya",
+   "tr": "Libya"
+  },
+  "NIG": {
+   "en": "Niger",
+   "tr": "Nijer"
+  },
+  "SEY": {
+   "en": "Seychelles",
+   "tr": "Seyşeller"
+  },
+  "NGR": {
+   "en": "Nigeria",
+   "tr": "Nijerya"
+  },
+  "SLE": {
+   "en": "Sierra Leone",
+   "tr": "Sierra Leone"
+  },
+  "ZAI": {
+   "en": "Zaire",
+   "tr": "Zaire"
+  },
+  "RWA": {
+   "en": "Rwanda",
+   "tr": "Ruanda"
+  },
+  "UGA": {
+   "en": "Uganda",
+   "tr": "Uganda"
+  },
+  "KOS": {
+   "en": "Kosovo",
+   "tr": "Kosova"
+  },
+  "URS": {
+   "en": "Soviet Union",
+   "tr": "Sovyet Sosyalist Cumhuriyetler Birliği"
+  },
+  "SUD": {
+   "en": "Sudan",
+   "tr": "Sudan"
+  },
+  "ISV": {
+   "en": "United States Virgin Islands",
+   "tr": "ABD Virjin Adaları"
+  },
+  "SEN": {
+   "en": "Senegal",
+   "tr": "Senegal"
+  },
+  "PUR": {
+   "en": "Puerto Rico",
+   "tr": "Porto Riko"
+  },
+  "ENG": {
+   "en": "England",
+   "tr": "England"
+  },
+  "NAT": {
+   "en": "No country",
+   "tr": "No country"
+  }
+ },
+ "sources": [
+  "EuroLeague API (api-live.euroleague.net)",
+  "Wikidata (CC0)",
+  "Wikipedia (CC BY-SA)"
+ ]
+}
