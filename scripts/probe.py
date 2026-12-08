@@ -1,25 +1,28 @@
-"""Kaynaklara erisim testi: her API'ye kucuk bir istek atar, durumu ve ornek cevabi yazar."""
+"""Wikidata erisim ve kapsam testi (NBA verisi icin)."""
 import json, requests, time
-H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-     "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9"}
-NBA = dict(H, **{"Referer": "https://www.nba.com/", "Origin": "https://www.nba.com", "x-nba-stats-origin": "stats", "x-nba-stats-token": "true"})
-tests = [
- ("EL v2 clubs", "https://api-live.euroleague.net/v2/competitions/E/seasons/E2024/clubs", H),
- ("EL v2 people", "https://api-live.euroleague.net/v2/competitions/E/seasons/E2024/clubs/ULK/people", H),
- ("EL v1 teams", "https://api-live.euroleague.net/v1/teams?seasonCode=E2003", H),
- ("NBA gamelog", "https://stats.nba.com/stats/leaguegamelog?Counter=1000&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=1999-00&SeasonType=Playoffs&Sorter=DATE", NBA),
- ("NBA playerawards", "https://stats.nba.com/stats/playerawards?PlayerID=2544", NBA),
- ("NBA cdn players", "https://cdn.nba.com/static/json/staticData/playerIndex.json", H),
- ("Wikidata", "https://query.wikidata.org/sparql?format=json&query=SELECT%20(COUNT(*)%20AS%20%3Fn)%20WHERE%20%7B%20%3Fp%20wdt%3AP54%20wd%3AQ121783%20%7D", H),
- ("BBRef", "https://www.basketball-reference.com/players/t/turkohe01.html", H),
-]
-for name, url, h in tests:
+UA = {"User-Agent": "PotacoDataBot/0.1 (https://github.com/ksenturk093-lab/potaco-data; basketball trivia game data)", "Accept": "application/sparql-results+json"}
+EP = "https://query.wikidata.org/sparql"
+def q(name, sparql):
     t = time.time()
     try:
-        r = requests.get(url, headers=h, timeout=40)
-        body = r.text
-        print(f"### {name}: HTTP {r.status_code} in {time.time()-t:.1f}s, {len(body)} bytes")
-        print(body[:1500].replace("\n", " "))
+        r = requests.get(EP, params={"query": sparql, "format": "json"}, headers=UA, timeout=120)
+        print(f"### {name}: HTTP {r.status_code} {time.time()-t:.1f}s")
+        if r.ok:
+            rows = r.json()["results"]["bindings"]
+            print(len(rows), "rows")
+            for b in rows[:60]:
+                print({k: v["value"].replace("http://www.wikidata.org/entity/", "") for k, v in b.items()})
+        else:
+            print(r.text[:500])
     except Exception as e:
-        print(f"### {name}: ERROR {type(e).__name__}: {e}")
-    print()
+        print(f"### {name}: ERROR {e}")
+    print(); time.sleep(3)
+
+q("NBA league teams", """SELECT ?t ?tLabel WHERE { ?t wdt:P118 wd:Q155223 . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }""")
+q("count NBA players", """SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?t wdt:P118 wd:Q155223 . ?p wdt:P54 ?t . ?p wdt:P106 wd:Q3665646 . }""")
+q("count EuroLeague-team players", """SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?t wdt:P118 wd:Q207413 . ?p wdt:P54 ?t . }""")
+for who in ["LeBron James", "Hedo Türkoğlu", "Mehmet Okur", "Jordan Nwora"]:
+    q("teams "+who, f"""SELECT ?p ?team ?teamLabel ?start ?end ?league WHERE {{ ?p rdfs:label "{who}"@en ; wdt:P106 wd:Q3665646 ; p:P54 ?st . ?st ps:P54 ?team . OPTIONAL {{?st pq:P580 ?start}} OPTIONAL {{?st pq:P582 ?end}} OPTIONAL {{?team wdt:P118 ?league}} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}""")
+q("awards LeBron", """SELECT ?a ?aLabel ?time WHERE { wd:Q36159 p:P166 ?s . ?s ps:P166 ?a . OPTIONAL {?s pq:P585 ?time} SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }""")
+q("misc LeBron", """SELECT ?prop ?v ?vLabel WHERE { VALUES ?prop { wdt:P27 wdt:P1532 wdt:P413 } wd:Q36159 ?prop ?v . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }""")
+q("most common basketball awards", """SELECT ?a ?aLabel (COUNT(?p) AS ?n) WHERE { ?t wdt:P118 wd:Q155223 . ?p wdt:P54 ?t ; wdt:P166 ?a . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } GROUP BY ?a ?aLabel ORDER BY DESC(?n) LIMIT 40""")
