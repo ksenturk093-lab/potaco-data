@@ -23,10 +23,10 @@ S = requests.Session(); S.headers.update(UA)
 def log(*a):
     print(*a, flush=True)
 
-def get(url, params=None, headers=None, tries=4, timeout=120):
+def get(url, params=None, headers=None, tries=4, timeout=120, post=False):
     for i in range(tries):
         try:
-            r = S.get(url, params=params, headers=headers, timeout=timeout)
+            r = S.post(url, data=params, headers=headers, timeout=timeout) if post else S.get(url, params=params, headers=headers, timeout=timeout)
             if r.status_code == 429 or r.status_code >= 500:
                 wait = min(int(r.headers.get("Retry-After", "0") or 0) or 15 * (i + 1), 320)
                 log(f"  {r.status_code}, {wait}s bekleniyor"); time.sleep(wait); continue
@@ -37,7 +37,7 @@ def get(url, params=None, headers=None, tries=4, timeout=120):
 
 def sparql(q, tries=3):
     for i in range(tries):
-        r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=300)
+        r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=180, post=len(q) > 1500)
         time.sleep(2)
         if r is None or not r.ok:
             log(f"  Wikidata {r.status_code if r else '-'}: {r.text[:200] if r else ''}"); time.sleep(20); continue
@@ -193,16 +193,23 @@ def match_el_to_wikidata(people, P):
         if p["birth"]: by_birth[p["birth"]].append(q)
     extra = {}
     need = sorted({d["birth"] for d in people.values() if d["birth"]})
-    for i in range(0, len(need), 150):
-        vals = " ".join(f'"{b}T00:00:00Z"^^xsd:dateTime' for b in need[i:i + 150])
-        for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth ?art ?links ?ioc WHERE {{ VALUES ?birth {{ {vals} }} ?p wdt:P569 ?birth ; wdt:P106 wd:Q3665646 .
-            OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
-            OPTIONAL {{ ?p wikibase:sitelinks ?links }} OPTIONAL {{ ?p wdt:P1532 ?c . ?c wdt:P984 ?ioc }} }}"""):
+    for i in range(0, len(need), 60):
+        vals = " ".join(f'"{b}T00:00:00Z"^^xsd:dateTime' for b in need[i:i + 60])
+        for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth WHERE {{ VALUES ?birth {{ {vals} }} ?p wdt:P569 ?birth . ?p wdt:P106 wd:Q3665646 .
+            OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} }}"""):
             q = qid(r["p"])
             if q in P or q in extra: continue
-            extra[q] = {"name": r.get("l", ""), "birth": r["birth"][:10], "links": int(r.get("links", 0)), "nat": r.get("ioc", ""),
-                        "title": requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ") if r.get("art") else ""}
+            extra[q] = {"name": r.get("l", ""), "birth": r["birth"][:10], "links": 0, "nat": "", "title": ""}
             by_birth[r["birth"][:10]].append(q)
+    ids = sorted(extra)
+    for i in range(0, len(ids), 300):
+        vals = " ".join("wd:" + q for q in ids[i:i + 300])
+        for r in sparql(f"""SELECT ?p ?art ?links ?ioc WHERE {{ VALUES ?p {{ {vals} }} OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
+            OPTIONAL {{ ?p wikibase:sitelinks ?links }} OPTIONAL {{ ?p wdt:P1532 ?c . ?c wdt:P984 ?ioc }} }}"""):
+            e = extra[qid(r["p"])]
+            if r.get("art"): e["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
+            e["links"] = int(r.get("links", 0) or 0)
+            if r.get("ioc") and not e["nat"]: e["nat"] = r["ioc"]
     log(f"Dogum tarihiyle bulunan ek Wikidata kaydi: {len(extra)}")
     link, hit = {}, 0
     for pc, d in people.items():
