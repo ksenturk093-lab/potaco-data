@@ -246,7 +246,9 @@ def page_text(titles):
 def roster_links(txt):
     """Sablonun sadece list1 (oyuncular) bolumundeki baglantilar."""
     m = re.search(r"\|\s*list1\s*=(.*?)(?:\n\s*\|\s*(?:list2|group2|below)\s*=|\Z)", txt, re.S)
-    body = m.group(1) if m else ""
+    if m: body = m.group(1)
+    else:  # milli takim kadro sablonlari: | p1 = [[...]]
+        body = "\n".join(re.findall(r"^\s*\|\s*p\d+\s*=(.*)$", txt, re.M))
     return [l.split("|")[0].strip() for l in re.findall(r"\[\[([^\]]+)\]\]", body)
             if not l.lower().startswith(("file:", "image:"))]
 
@@ -269,6 +271,17 @@ def champions(cat, filt=None):
     for t, x in txt.items(): names.update(roster_links(x))
     log(f"{cat}: {len(tl)} sablon, {len(names)} oyuncu baglantisi")
     return names
+
+def award_navbox(phrase):
+    """Odul navbox sablonundaki (sadece kazananlar) baglantilar."""
+    j = wp(dict(action="query", list="search", srsearch=f'intitle:"{phrase}"', srnamespace=10, srlimit=20))
+    cands = [h["title"] for h in j["query"]["search"] if phrase.lower() in h["title"].lower() and "/" not in h["title"]]
+    if not cands:
+        log(f"{phrase}: sablon bulunamadi"); return set()
+    txt = page_text(cands[:1]).get(cands[0], "")
+    links = {l.split("|")[0].strip() for l in re.findall(r"\[\[([^\]]+)\]\]", txt)}
+    log(f"{phrase}: {cands[0]} -> {len(links)} baglanti")
+    return links
 
 def allstars():
     names, cont = set(), {}
@@ -293,10 +306,13 @@ def main():
 
     nc = champions("Category:NBA champions navigational boxes")
     ec = champions("Category:EuroLeague champions navigational boxes", lambda t: "Suproleague" not in t)
-    og = champions("Category:Basketball Olympic champions navigational boxes", lambda t: "women" not in t.lower())
+    og = champions("Category:Basketball Olympic champions navigational boxes",
+                   lambda t: " men " in (" " + t.lower().replace("men's", "men") + " ") and not any(w in t.lower() for w in ("women", "youth", "girls", "boys", "winners")))
+    award_links = {k: award_navbox(ph) for k, ph in (("MVP", "NBA Most Valuable Player"), ("ROY", "NBA Rookie of the Year"))}
     asr = allstars()
-    R = resolve(list(nc | ec | og | asr))
+    R = resolve(list(nc | ec | og | asr | award_links["MVP"] | award_links["ROY"]))
     nc, ec, og, asr = ({R.get(t, t) for t in s} for s in (nc, ec, og, asr))
+    award_links = {k: {R.get(t, t) for t in v} for k, v in award_links.items()}
 
     # EuroLeague kulup kodlari: Wikidata anahtar kelimesi -> EL kulup kodu
     def club_for(key):
@@ -339,6 +355,9 @@ def main():
         if t in ec: r["ach"].add("EC")
         if t in og: r["ach"].add("OG")
         if t in asr and any(x[0] != "e" for x in r["teams"]): r["ach"].add("AS")
+        nba = any(x[0] != "e" for x in r["teams"])
+        for k, v in award_links.items():
+            if nba and t in v: r["ach"].add(k)
 
     lines, used = [], set()
     for r in sorted(rows.values(), key=lambda r: (-r["links"], r["name"])):
@@ -356,7 +375,7 @@ def main():
     for c, v in clubs.items():
         teams["e" + c] = {"ab": v["ab"], "name": v["alias"] or v["name"], "lg": "EL"}
     used_nat = {l.split("|")[1] for l in lines}
-    meta = {"generated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "players": len(lines),
+    meta = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "players": len(lines),
             "notable": sum(l.endswith("|1") for l in lines), "teams": teams,
             "nations": {k: v for k, v in C.items() if k in used_nat},
             "sources": ["EuroLeague API (api-live.euroleague.net)", "Wikidata (CC0)", "Wikipedia (CC BY-SA)"]}
