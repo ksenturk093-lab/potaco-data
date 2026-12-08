@@ -4,7 +4,7 @@ on:
     - cron: "17 3 * * 1"   # her pazartesi 06:17 (Istanbul)
   workflow_dispatch:
   push:
-    paths: ["scripts/build.py", ".github/workflows/build.yml"]
+    paths: [".github/workflows/build.yml"]
 permissions:
   contents: write
 concurrency: build
