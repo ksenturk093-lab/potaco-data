@@ -28,7 +28,7 @@ def get(url, params=None, headers=None, tries=4, timeout=120):
         try:
             r = S.get(url, params=params, headers=headers, timeout=timeout)
             if r.status_code == 429 or r.status_code >= 500:
-                wait = int(r.headers.get("Retry-After", "0") or 0) or 10 * (i + 1)
+                wait = min(int(r.headers.get("Retry-After", "0") or 0) or 15 * (i + 1), 320)
                 log(f"  {r.status_code}, {wait}s bekleniyor"); time.sleep(wait); continue
             return r
         except requests.RequestException as e:
@@ -88,28 +88,28 @@ def euroleague():
     year = datetime.date.today().year
     for y in range(2000, year + 1):
         sc = f"E{y}"
-        r = get(f"{EL}/{sc}/clubs")
+        r = get(f"{EL}/{sc}/people", {"personType": "J"})
         if r is None or not r.ok:
-            log(f"EL {sc}: kulup listesi yok ({r.status_code if r else '-'})"); continue
+            log(f"EL {sc}: kadro yok ({r.status_code if r else '-'})"); continue
         data = r.json().get("data", [])
-        if not data: continue
-        log(f"EL {sc}: {len(data)} kulup")
-        for c in data:
-            code = c["code"]
-            clubs[code] = {"name": c.get("name") or code, "ab": c.get("tvCode") or code, "alias": c.get("clubPermanentAlias") or "", "season": y}
-            rr = get(f"{EL}/{sc}/clubs/{code}/people")
-            if rr is None or not rr.ok: continue
-            for e in rr.json():
-                if e.get("type") != "J": continue
-                p = e["person"]; pc = p["code"]
-                d = people.setdefault(pc, {"name": p.get("name", ""), "birth": (p.get("birthDate") or "")[:10],
-                                           "country": (p.get("country") or {}).get("name", ""),
-                                           "ccode": (p.get("country") or {}).get("code", ""),
-                                           "pos": set(), "clubs": set(), "seasons": set()})
-                d["clubs"].add(code); d["seasons"].add((y, code))
-                pn = (e.get("positionName") or "").lower()
-                if pn: d["pos"].add(POS.get(pn, ""))
-            time.sleep(0.15)
+        n = 0
+        for e in data:
+            if e.get("type") != "J" or not e.get("club"): continue
+            c = e["club"]; code = c.get("code")
+            if not code: continue
+            if code not in clubs or clubs[code]["season"] <= y:
+                clubs[code] = {"name": c.get("name") or code, "ab": c.get("tvCode") or code,
+                               "alias": c.get("clubPermanentAlias") or c.get("abbreviatedName") or "", "season": y}
+            p = e["person"]; pc = p["code"]
+            d = people.setdefault(pc, {"name": p.get("name", ""), "birth": (p.get("birthDate") or "")[:10],
+                                       "country": (p.get("country") or {}).get("name", ""),
+                                       "ccode": (p.get("country") or {}).get("code", ""),
+                                       "pos": set(), "clubs": set(), "seasons": set()})
+            d["clubs"].add(code); d["seasons"].add((y, code)); n += 1
+            pn = (e.get("positionName") or "").lower()
+            if pn: d["pos"].add(POS.get(pn, ""))
+        log(f"EL {sc}: {n} oyuncu kaydi")
+        time.sleep(2)
     log(f"EuroLeague: {len(clubs)} kulup, {len(people)} oyuncu")
     return clubs, people
 
