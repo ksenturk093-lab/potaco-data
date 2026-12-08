@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-08 10:40 UTC",
+ "generated": "2026-12-08 12:22 UTC",
  "players": 7189,
- "notable": 3104,
+ "notable": 3102,
  "teams": {
   "ATL": {
    "ab": "ATL",
@@ -165,12 +165,12 @@
   },
   "eLJU": {
    "ab": "UOL",
-   "name": "Union Olimpija",
+   "name": "Olimpija Ljubljana",
    "lg": "EL"
   },
   "eFOR": {
    "ab": "FOR",
-   "name": "Climamio Bologna",
+   "name": "Fortitudo Bologna",
    "lg": "EL"
   },
   "eBUD": {
@@ -195,7 +195,7 @@
   },
   "eZAL": {
    "ab": "ZAL",
-   "name": "Zalgiris",
+   "name": "Žalgiris",
    "lg": "EL"
   },
   "eLON": {
@@ -214,13 +214,13 @@
    "lg": "EL"
   },
   "eCHA": {
-   "ab": "CHA",
-   "name": "Spirou Charleroi",
+   "ab": "CHRL",
+   "name": "Charleroi",
    "lg": "EL"
   },
   "eTRE": {
    "ab": "TRE",
-   "name": "Benetton Basket",
+   "name": "Benetton Treviso",
    "lg": "EL"
   },
   "ePER": {
@@ -275,7 +275,7 @@
   },
   "eULK": {
    "ab": "FBT",
-   "name": "Fenerbahce",
+   "name": "Fenerbahçe",
    "lg": "EL"
   },
   "ePEM": {
@@ -305,7 +305,7 @@
   },
   "eASV": {
    "ab": "ASV",
-   "name": "LDLC ASVEL",
+   "name": "ASVEL",
    "lg": "EL"
   },
   "eOOS": {
@@ -315,12 +315,12 @@
   },
   "eBER": {
    "ab": "BER",
-   "name": "ALBA",
+   "name": "ALBA Berlin",
    "lg": "EL"
   },
   "eTEL": {
    "ab": "MTA",
-   "name": "Maccabi",
+   "name": "Maccabi Tel Aviv",
    "lg": "EL"
   },
   "ePAR": {
@@ -330,7 +330,7 @@
   },
   "eMAL": {
    "ab": "UNI",
-   "name": "Unicaja",
+   "name": "Unicaja Málaga",
    "lg": "EL"
   },
   "ePAU": {
@@ -350,7 +350,7 @@
   },
   "eSIE": {
    "ab": "MPS",
-   "name": "Montepaschi",
+   "name": "Mens Sana Siena",
    "lg": "EL"
   },
   "ePAM": {
@@ -360,7 +360,7 @@
   },
   "eROM": {
    "ab": "ROM",
-   "name": "Lottomatica",
+   "name": "Virtus Roma",
    "lg": "EL"
   },
   "eSOP": {
@@ -384,8 +384,8 @@
    "lg": "EL"
   },
   "eMIL": {
-   "ab": "MIL",
-   "name": "Milan",
+   "ab": "EA7",
+   "name": "Olimpia Milano",
    "lg": "EL"
   },
   "eDYN": {
@@ -449,8 +449,8 @@
    "lg": "EL"
   },
   "eORL": {
-   "ab": "ORL",
-   "name": "Entente Orleanaise",
+   "ab": "ORLN",
+   "name": "Orléans",
    "lg": "EL"
   },
   "eKHI": {
@@ -495,7 +495,7 @@
   },
   "eBES": {
    "ab": "BJK",
-   "name": "Besiktas",
+   "name": "Beşiktaş",
    "lg": "EL"
   },
   "eCED": {
@@ -560,12 +560,12 @@
   },
   "eKSK": {
    "ab": "KSK",
-   "name": "Pinar Karsiyaka",
+   "name": "Karşıyaka",
    "lg": "EL"
   },
   "eDAR": {
    "ab": "DTI",
-   "name": "Darussafaka Tekfen",
+   "name": "Darüşşafaka",
    "lg": "EL"
   },
   "eCAN": {
@@ -580,17 +580,17 @@
   },
   "eMCO": {
    "ab": "ASM",
-   "name": "Monaco",
+   "name": "AS Monaco",
    "lg": "EL"
   },
   "ePRS": {
    "ab": "PBB",
-   "name": "Paris",
+   "name": "Paris Basketball",
    "lg": "EL"
   },
   "eHTA": {
    "ab": "HTA",
-   "name": "Hapoel TLV",
+   "name": "Hapoel Tel Aviv",
    "lg": "EL"
   },
   "eDUB": {
@@ -600,13 +600,13 @@
   }
  },
  "nations": {
-  "POL": {
-   "en": "Poland",
-   "tr": "Polonya"
-  },
   "CAN": {
    "en": "Canada",
    "tr": "Kanada"
+  },
+  "POL": {
+   "en": "Poland",
+   "tr": "Polonya"
   },
   "ALG": {
    "en": "Algeria",
@@ -644,10 +644,6 @@
    "en": "Greece",
    "tr": "Yunanistan"
   },
-  "TUR": {
-   "en": "Turkey",
-   "tr": "Türkiye"
-  },
   "HUN": {
    "en": "Hungary",
    "tr": "Macaristan"
@@ -660,13 +656,13 @@
    "en": "Spain",
    "tr": "İspanya"
   },
+  "TUR": {
+   "en": "Turkey",
+   "tr": "Türkiye"
+  },
   "USA": {
    "en": "United States",
    "tr": "Amerika Birleşik Devletleri"
-  },
-  "POR": {
-   "en": "Portugal",
-   "tr": "Portekiz"
   },
   "BRN": {
    "en": "Bahrain",
@@ -676,10 +672,6 @@
    "en": "Armenia",
    "tr": "Ermenistan"
   },
-  "NED": {
-   "en": "Netherlands",
-   "tr": "Hollanda"
-  },
   "BEL": {
    "en": "Belgium",
    "tr": "Belçika"
@@ -688,13 +680,17 @@
    "en": "Serbia",
    "tr": "Sırbistan"
   },
-  "URU": {
-   "en": "Uruguay",
-   "tr": "Uruguay"
-  },
   "LUX": {
    "en": "Luxembourg",
    "tr": "Lüksemburg"
+  },
+  "POR": {
+   "en": "Portugal",
+   "tr": "Portekiz"
+  },
+  "NED": {
+   "en": "Netherlands",
+   "tr": "Hollanda"
   },
   "AUS": {
    "en": "Australia",
@@ -704,13 +700,13 @@
    "en": "Finland",
    "tr": "Finlandiya"
   },
+  "URU": {
+   "en": "Uruguay",
+   "tr": "Uruguay"
+  },
   "SWE": {
    "en": "Sweden",
    "tr": "İsveç"
-  },
-  "MEX": {
-   "en": "Mexico",
-   "tr": "Meksika"
   },
   "ARG": {
    "en": "Argentina",
@@ -724,6 +720,10 @@
    "en": "Italy",
    "tr": "İtalya"
   },
+  "MEX": {
+   "en": "Mexico",
+   "tr": "Meksika"
+  },
   "GHA": {
    "en": "Ghana",
    "tr": "Gana"
@@ -736,6 +736,10 @@
    "en": "Chad",
    "tr": "Çad"
   },
+  "QAT": {
+   "en": "Qatar",
+   "tr": "Katar"
+  },
   "GBR": {
    "en": "United Kingdom",
    "tr": "Birleşik Krallık"
@@ -744,17 +748,17 @@
    "en": "New Zealand",
    "tr": "Yeni Zelanda"
   },
-  "CHN": {
-   "en": "People's Republic of China",
-   "tr": "Çin Halk Cumhuriyeti"
-  },
   "BRA": {
    "en": "Brazil",
    "tr": "Brezilya"
   },
-  "QAT": {
-   "en": "Qatar",
-   "tr": "Katar"
+  "CHN": {
+   "en": "People's Republic of China",
+   "tr": "Çin Halk Cumhuriyeti"
+  },
+  "SYR": {
+   "en": "Syria",
+   "tr": "Suriye"
   },
   "RUS": {
    "en": "Russia",
@@ -764,13 +768,13 @@
    "en": "Germany",
    "tr": "Almanya"
   },
-  "SYR": {
-   "en": "Syria",
-   "tr": "Suriye"
+  "BLR": {
+   "en": "Belarus",
+   "tr": "Belarus"
   },
-  "UKR": {
-   "en": "Ukraine",
-   "tr": "Ukrayna"
+  "ISL": {
+   "en": "Iceland",
+   "tr": "İzlanda"
   },
   "EST": {
    "en": "Estonia",
@@ -780,29 +784,25 @@
    "en": "Latvia",
    "tr": "Letonya"
   },
-  "BLR": {
-   "en": "Belarus",
-   "tr": "Belarus"
+  "KOR": {
+   "en": "South Korea",
+   "tr": "Güney Kore"
   },
-  "ISL": {
-   "en": "Iceland",
-   "tr": "İzlanda"
+  "UKR": {
+   "en": "Ukraine",
+   "tr": "Ukrayna"
   },
-  "SVK": {
-   "en": "Slovakia",
-   "tr": "Slovakya"
+  "CZE": {
+   "en": "Czech Republic",
+   "tr": "Çekya"
   },
   "MLI": {
    "en": "Mali",
    "tr": "Mali"
   },
-  "VEN": {
-   "en": "Venezuela",
-   "tr": "Venezuela"
-  },
-  "GUY": {
-   "en": "Guyana",
-   "tr": "Guyana"
+  "SVK": {
+   "en": "Slovakia",
+   "tr": "Slovakya"
   },
   "ANG": {
    "en": "Angola",
@@ -812,41 +812,13 @@
    "en": "Slovenia",
    "tr": "Slovenya"
   },
-  "CZE": {
-   "en": "Czech Republic",
-   "tr": "Çekya"
+  "VEN": {
+   "en": "Venezuela",
+   "tr": "Venezuela"
   },
-  "TTO": {
-   "en": "Trinidad and Tobago",
-   "tr": "Trinidad ve Tobago"
-  },
-  "KOR": {
-   "en": "South Korea",
-   "tr": "Güney Kore"
-  },
-  "BOL": {
-   "en": "Bolivia",
-   "tr": "Bolivya"
-  },
-  "COL": {
-   "en": "Colombia",
-   "tr": "Kolombiya"
-  },
-  "CAF": {
-   "en": "Central African Republic",
-   "tr": "Orta Afrika Cumhuriyeti"
-  },
-  "BUL": {
-   "en": "Bulgaria",
-   "tr": "Bulgaristan"
-  },
-  "MKD": {
-   "en": "North Macedonia",
-   "tr": "Kuzey Makedonya"
-  },
-  "JAM": {
-   "en": "Jamaica",
-   "tr": "Jamaika"
+  "TAN": {
+   "en": "Tanzania",
+   "tr": "Tanzanya"
   },
   "ROU": {
    "en": "Romania",
@@ -856,53 +828,65 @@
    "en": "Philippines",
    "tr": "Filipinler"
   },
-  "TAN": {
-   "en": "Tanzania",
-   "tr": "Tanzanya"
+  "BUL": {
+   "en": "Bulgaria",
+   "tr": "Bulgaristan"
+  },
+  "CAF": {
+   "en": "Central African Republic",
+   "tr": "Orta Afrika Cumhuriyeti"
+  },
+  "MKD": {
+   "en": "North Macedonia",
+   "tr": "Kuzey Makedonya"
+  },
+  "GUY": {
+   "en": "Guyana",
+   "tr": "Guyana"
   },
   "TUN": {
    "en": "Tunisia",
    "tr": "Tunus"
   },
+  "ALB": {
+   "en": "Albania",
+   "tr": "Arnavutluk"
+  },
   "CRO": {
    "en": "Croatia",
    "tr": "Hırvatistan"
-  },
-  "AZE": {
-   "en": "Azerbaijan",
-   "tr": "Azerbaycan"
-  },
-  "AND": {
-   "en": "Andorra",
-   "tr": "Andorra"
-  },
-  "SSD": {
-   "en": "South Sudan",
-   "tr": "Güney Sudan"
-  },
-  "BAH": {
-   "en": "The Bahamas",
-   "tr": "Bahamalar"
   },
   "BIH": {
    "en": "Bosnia and Herzegovina",
    "tr": "Bosna Hersek"
   },
-  "DMA": {
-   "en": "Dominica",
-   "tr": "Dominika"
+  "COL": {
+   "en": "Colombia",
+   "tr": "Kolombiya"
   },
-  "ALB": {
-   "en": "Albania",
-   "tr": "Arnavutluk"
+  "SSD": {
+   "en": "South Sudan",
+   "tr": "Güney Sudan"
+  },
+  "AZE": {
+   "en": "Azerbaijan",
+   "tr": "Azerbaycan"
+  },
+  "BOL": {
+   "en": "Bolivia",
+   "tr": "Bolivya"
+  },
+  "TTO": {
+   "en": "Trinidad and Tobago",
+   "tr": "Trinidad ve Tobago"
+  },
+  "AND": {
+   "en": "Andorra",
+   "tr": "Andorra"
   },
   "CYP": {
    "en": "Cyprus",
    "tr": "Kıbrıs"
-  },
-  "DOM": {
-   "en": "Dominican Republic",
-   "tr": "Dominik Cumhuriyeti"
   },
   "BUR": {
    "en": "Burkina Faso",
@@ -912,33 +896,25 @@
    "en": "Georgia",
    "tr": "Gürcistan"
   },
-  "MNE": {
-   "en": "Montenegro",
-   "tr": "Karadağ"
+  "CGO": {
+   "en": "Republic of the Congo",
+   "tr": "Kongo"
   },
-  "IRI": {
-   "en": "Iran",
-   "tr": "İran"
-  },
-  "ISR": {
-   "en": "Israel",
-   "tr": "İsrail"
+  "JAM": {
+   "en": "Jamaica",
+   "tr": "Jamaika"
   },
   "COD": {
    "en": "Democratic Republic of the Congo",
    "tr": "Kongo Demokratik Cumhuriyeti"
   },
-  "CGO": {
-   "en": "Republic of the Congo",
-   "tr": "Kongo"
+  "BAH": {
+   "en": "The Bahamas",
+   "tr": "Bahamalar"
   },
-  "HAI": {
-   "en": "Haiti",
-   "tr": "Haiti"
-  },
-  "JOR": {
-   "en": "Jordan",
-   "tr": "Ürdün"
+  "MNE": {
+   "en": "Montenegro",
+   "tr": "Karadağ"
   },
   "SMR": {
    "en": "San Marino",
@@ -948,29 +924,41 @@
    "en": "Cuba",
    "tr": "Küba"
   },
-  "PAN": {
-   "en": "Panama",
-   "tr": "Panama"
-  },
-  "YUG": {
-   "en": "Yugoslavia",
-   "tr": "Yugoslavya"
-  },
-  "SCG": {
-   "en": "Serbia and Montenegro",
-   "tr": "Sırbistan-Karadağ"
-  },
-  "GUI": {
-   "en": "Guinea",
-   "tr": "Gine"
+  "DMA": {
+   "en": "Dominica",
+   "tr": "Dominika"
   },
   "GAB": {
    "en": "Gabon",
    "tr": "Gabon"
   },
-  "LBN": {
-   "en": "Lebanon",
-   "tr": "Lübnan"
+  "DOM": {
+   "en": "Dominican Republic",
+   "tr": "Dominik Cumhuriyeti"
+  },
+  "HAI": {
+   "en": "Haiti",
+   "tr": "Haiti"
+  },
+  "YUG": {
+   "en": "Yugoslavia",
+   "tr": "Yugoslavya"
+  },
+  "GUI": {
+   "en": "Guinea",
+   "tr": "Gine"
+  },
+  "SCG": {
+   "en": "Serbia and Montenegro",
+   "tr": "Sırbistan-Karadağ"
+  },
+  "IRI": {
+   "en": "Iran",
+   "tr": "İran"
+  },
+  "CIV": {
+   "en": "Ivory Coast",
+   "tr": "Fildişi Sahili"
   },
   "CMR": {
    "en": "Cameroon",
@@ -980,65 +968,77 @@
    "en": "Cape Verde",
    "tr": "Cabo Verde"
   },
-  "CIV": {
-   "en": "Ivory Coast",
-   "tr": "Fildişi Sahili"
+  "ISR": {
+   "en": "Israel",
+   "tr": "İsrail"
+  },
+  "PAN": {
+   "en": "Panama",
+   "tr": "Panama"
   },
   "LBA": {
    "en": "Libya",
    "tr": "Libya"
   },
+  "JOR": {
+   "en": "Jordan",
+   "tr": "Ürdün"
+  },
+  "LBN": {
+   "en": "Lebanon",
+   "tr": "Lübnan"
+  },
   "NIG": {
    "en": "Niger",
    "tr": "Nijer"
-  },
-  "SEY": {
-   "en": "Seychelles",
-   "tr": "Seyşeller"
   },
   "NGR": {
    "en": "Nigeria",
    "tr": "Nijerya"
   },
-  "SLE": {
-   "en": "Sierra Leone",
-   "tr": "Sierra Leone"
-  },
-  "ZAI": {
-   "en": "Zaire",
-   "tr": "Zaire"
+  "UGA": {
+   "en": "Uganda",
+   "tr": "Uganda"
   },
   "RWA": {
    "en": "Rwanda",
    "tr": "Ruanda"
   },
-  "UGA": {
-   "en": "Uganda",
-   "tr": "Uganda"
+  "SEN": {
+   "en": "Senegal",
+   "tr": "Senegal"
   },
-  "KOS": {
-   "en": "Kosovo",
-   "tr": "Kosova"
+  "SEY": {
+   "en": "Seychelles",
+   "tr": "Seyşeller"
   },
-  "URS": {
-   "en": "Soviet Union",
-   "tr": "Sovyet Sosyalist Cumhuriyetler Birliği"
+  "ZAI": {
+   "en": "Zaire",
+   "tr": "Zaire"
+  },
+  "SLE": {
+   "en": "Sierra Leone",
+   "tr": "Sierra Leone"
   },
   "SUD": {
    "en": "Sudan",
    "tr": "Sudan"
   },
+  "PUR": {
+   "en": "Puerto Rico",
+   "tr": "Porto Riko"
+  },
+  "KOS": {
+   "en": "Kosovo",
+   "tr": "Kosova"
+  },
   "ISV": {
    "en": "United States Virgin Islands",
    "tr": "ABD Virjin Adaları"
   },
-  "SEN": {
-   "en": "Senegal",
-   "tr": "Senegal"
-  },
-  "PUR": {
-   "en": "Puerto Rico",
-   "tr": "Porto Riko"
+  "URS": {
+   "en": "Soviet Union",
+   "tr": "Sovyet Sosyalist Cumhuriyetler Birliği"
   },
   "ENG": {
    "en": "England",
