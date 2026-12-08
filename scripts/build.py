@@ -35,12 +35,17 @@ def get(url, params=None, headers=None, tries=4, timeout=120):
             log("  hata:", e); time.sleep(5 * (i + 1))
     return None
 
-def sparql(q):
-    r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=300)
-    if r is None or not r.ok:
-        raise RuntimeError(f"Wikidata sorgusu basarisiz: {r.status_code if r else 'yok'} {r.text[:300] if r else ''}")
-    time.sleep(2)
-    return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+def sparql(q, tries=3):
+    for i in range(tries):
+        r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=300)
+        time.sleep(2)
+        if r is None or not r.ok:
+            log(f"  Wikidata {r.status_code if r else '-'}: {r.text[:200] if r else ''}"); time.sleep(20); continue
+        try:
+            return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+        except ValueError:
+            log("  Wikidata cevabi yarim kaldi, tekrar deneniyor"); time.sleep(20)
+    raise RuntimeError("Wikidata sorgusu basarisiz: " + q[:120])
 
 qid = lambda u: u.rsplit("/", 1)[-1]
 
@@ -138,14 +143,19 @@ def wikidata_nba():
                          "nat": "", "nat2": "", "pos": set(), "nba": set(), "euro": set(), "ach": set(), "alias": set()})
         if r.get("art"): P[q]["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
     log(f"Wikidata NBA oyuncusu: {len(P)}")
-    for r in sparql(f"""SELECT DISTINCT ?p ?team ?tl WHERE {{ {NBA_PLAYERS} ?p wdt:P54 ?team . ?team rdfs:label ?tl FILTER(LANG(?tl)="en") }}"""):
+    for r in sparql(f"""SELECT DISTINCT ?p ?tl WHERE {{ {NBA_PLAYERS} ?p wdt:P54 ?team . ?team wdt:P118 wd:Q155223 ; rdfs:label ?tl FILTER(LANG(?tl)="en") }}"""):
+        p = P.get(qid(r["p"]))
+        if p and norm(r["tl"]) in NBA_NAME: p["nba"].add(NBA_NAME[norm(r["tl"])])
+    rx = "|".join(EURO_KEYS).replace("zalgiris", "zalgiris|žalgiris").replace("fenerbahce", "fenerbah").replace("darussafaka", "dar[uü][sş]{1,2}afaka")
+    for r in sparql(f"""SELECT DISTINCT ?p ?tl WHERE {{ {NBA_PLAYERS} ?p wdt:P54 ?team . ?team rdfs:label ?tl FILTER(LANG(?tl)="en")
+        FILTER(REGEX(LCASE(STR(?tl)), "{rx}")) }}"""):
         p = P.get(qid(r["p"]))
         if not p: continue
         n = norm(r["tl"])
-        if n in NBA_NAME: p["nba"].add(NBA_NAME[n])
-        else:
-            for k in EURO_KEYS:
-                if k in n: p["euro"].add(k); break
+        if n in NBA_NAME: continue
+        for k in EURO_KEYS:
+            if k in n: p["euro"].add(k); break
+    log(f"  NBA takimi olan: {sum(1 for p in P.values() if p['nba'])}, Avrupa kulubu olan: {sum(1 for p in P.values() if p['euro'])}")
     for prop, key in (("P1532", "nat"), ("P27", "nat2")):
         for r in sparql(f"""SELECT DISTINCT ?p ?ioc WHERE {{ {NBA_PLAYERS} ?p wdt:{prop} ?c . ?c wdt:P984 ?ioc }}"""):
             p = P.get(qid(r["p"]))
