@@ -158,19 +158,25 @@ def wikidata_nba():
         for k in EURO_KEYS:
             if k in n: p["euro"].add(k); break
     log(f"  NBA takimi olan: {sum(1 for p in P.values() if p['nba'])}, Avrupa kulubu olan: {sum(1 for p in P.values() if p['euro'])}")
+    ids = sorted(P)
+    def batched(body):
+        for i in range(0, len(ids), 400):
+            vals = " ".join("wd:" + q for q in ids[i:i + 400])
+            yield from sparql(f"""SELECT DISTINCT * WHERE {{ VALUES ?p {{ {vals} }} {body} }}""")
     for prop, key in (("P1532", "nat"), ("P27", "nat2")):
-        for r in sparql(f"""SELECT DISTINCT ?p ?ioc WHERE {{ {NBA_PLAYERS} ?p wdt:{prop} ?c . ?c wdt:P984 ?ioc }}"""):
+        for r in batched(f"?p wdt:{prop} ?c . ?c wdt:P984 ?ioc ."):
             p = P.get(qid(r["p"]))
             if p and not p[key]: p[key] = r["ioc"]
-    for r in sparql(f"""SELECT DISTINCT ?p ?pl WHERE {{ {NBA_PLAYERS} ?p wdt:P413 ?pos . ?pos rdfs:label ?pl FILTER(LANG(?pl)="en") }}"""):
+    for r in batched('?p wdt:P413 ?pos . ?pos rdfs:label ?pl FILTER(LANG(?pl)="en")'):
         p = P.get(qid(r["p"]))
         if p and POS.get(r["pl"].lower()): p["pos"].add(POS[r["pl"].lower()])
-    for r in sparql(f"""SELECT DISTINCT ?p ?a WHERE {{ {NBA_PLAYERS} VALUES ?a {{ wd:Q222047 wd:Q644357 }} ?p wdt:P166 ?a }}"""):
+    for r in batched("VALUES ?a { wd:Q222047 wd:Q644357 } ?p wdt:P166 ?a ."):
         p = P.get(qid(r["p"]))
         if p: p["ach"].add({"Q222047": "MVP", "Q644357": "ROY"}[qid(r["a"])])
-    for r in sparql(f"""SELECT DISTINCT ?p ?al WHERE {{ {NBA_PLAYERS} ?p skos:altLabel ?al FILTER(LANG(?al)="en") }}"""):
+    for r in batched('?p skos:altLabel ?al FILTER(LANG(?al)="en")'):
         p = P.get(qid(r["p"]))
         if p and len(r["al"]) < 40: p["alias"].add(r["al"])
+    log(f"  milliyeti olan: {sum(1 for p in P.values() if p['nat'] or p['nat2'])}, pozisyonu olan: {sum(1 for p in P.values() if p['pos'])}")
     return P
 
 def countries():
