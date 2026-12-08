@@ -70,10 +70,14 @@ def _dec(o):
     if isinstance(o, list): return [_dec(v) for v in o]
     return o
 
-def cached(name, fn):
-    """Kaynaktan cek; basarisiz olursa son basarili sonucu kullan."""
+def cached(name, fn, max_age_days=0):
+    """Kaynaktan cek; basarisiz olursa son basarili sonucu kullan.
+    max_age_days > 0 ise bu kadar yeni bir kayit varsa kaynaga hic gitme."""
     path = os.path.join(CACHE, name + ".json")
     t = time.time()
+    if max_age_days and os.path.exists(path) and (t - os.path.getmtime(path)) < max_age_days * 86400:
+        log(f"[{name}] yakin tarihli kayit kullaniliyor")
+        with open(path, encoding="utf-8") as f: return _dec(json.load(f))
     try:
         v = fn()
         os.makedirs(CACHE, exist_ok=True)
@@ -339,9 +343,9 @@ def main():
         P = wikidata_nba()
         if len(P) < 3000: raise RuntimeError("Wikidata NBA verisi beklenenden az")
         return P
-    P = cached("wikidata_nba", wd)
-    C = cached("countries", countries)
-    M = cached("el_wikidata_match", lambda: dict(zip(("link", "extra"), match_el_to_wikidata(people, P))))
+    P = cached("wikidata_nba", wd, 6)
+    C = cached("countries", countries, 30)
+    M = cached("el_wikidata_match", max_age_days=6, fn=lambda: dict(zip(("link", "extra"), match_el_to_wikidata(people, P))))
     link, extra = M["link"], M["extra"]
 
     def wiki():
@@ -351,9 +355,9 @@ def main():
                 "og": champions("Category:Basketball Olympic champions navigational boxes", og_f),
                 "awards": {k: award_navbox(ph) for k, ph in (("MVP", "NBA Most Valuable Player"), ("ROY", "NBA Rookie of the Year"))},
                 "asr": allstars()}
-    W = cached("wikipedia", wiki)
+    W = cached("wikipedia", wiki, 6)
     nc, ec, og, asr, award_links = W["nc"], W["ec"], W["og"], W["asr"], W["awards"]
-    R = cached("redirects", lambda: resolve(list(nc | ec | og | asr | award_links["MVP"] | award_links["ROY"])))
+    R = cached("redirects", max_age_days=6, fn=lambda: resolve(list(nc | ec | og | asr | award_links["MVP"] | award_links["ROY"])))
     nc, ec, og, asr = ({R.get(t, t) for t in s} for s in (nc, ec, og, asr))
     award_links = {k: {R.get(t, t) for t in v} for k, v in award_links.items()}
 
