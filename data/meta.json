@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 13:20 UTC",
+ "generated": "2026-12-08 13:21 UTC",
  "players": 7313,
  "notable": 3212,
  "teams": {
@@ -156,447 +156,536 @@
   "eVIR": {
    "ab": "VIR",
    "name": "Virtus Bologna",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "ePAO": {
    "ab": "PBC",
    "name": "PAOK",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eLJU": {
    "ab": "UOL",
    "name": "Olimpija Ljubljana",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2012
   },
   "eFOR": {
    "ab": "FOR",
    "name": "Fortitudo Bologna",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "eBUD": {
    "ab": "BUD",
    "name": "Buducnost VOLI",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2018
   },
   "eOVA": {
    "ab": "OVA",
    "name": "Ovarense Aerosoles",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eBAR": {
    "ab": "BAR",
    "name": "FC Barcelona",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eJER": {
    "ab": "HAP",
    "name": "Hapoel Jerusalem",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eZAL": {
    "ab": "ZAL",
    "name": "Žalgiris",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eLON": {
    "ab": "LON",
    "name": "London Towers",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2001
   },
   "ePET": {
    "ab": "PET",
    "name": "St Petersburg Lions",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eLUG": {
    "ab": "LUG",
    "name": "Lugano Snakes",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eCHA": {
    "ab": "CHRL",
    "name": "Charleroi",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2011
   },
   "eTRE": {
    "ab": "TRE",
    "name": "Benetton Treviso",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "ePER": {
    "ab": "PER",
    "name": "Peristeri",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2001
   },
   "eAEK": {
    "ab": "AEK",
    "name": "AEK Athens",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2005
   },
   "eVER": {
    "ab": "VER",
    "name": "Muller Verona",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2000
   },
   "eBAS": {
    "ab": "KBA",
    "name": "Baskonia",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eOLY": {
    "ab": "OLY",
    "name": "Olympiacos",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eEST": {
    "ab": "EST",
    "name": "Adecco Estudiantes",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2004
   },
   "eMAD": {
    "ab": "RMB",
    "name": "Real Madrid",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eFRA": {
    "ab": "FRA",
    "name": "Opel Skyliners",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2004
   },
   "eCIB": {
    "ab": "CIB",
    "name": "Cibona Zagreb",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2010
   },
   "eZAD": {
    "ab": "ZAD",
    "name": "Zadar",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2001
   },
   "eULK": {
    "ab": "FBT",
    "name": "Fenerbahçe",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "ePEM": {
    "ab": "PEM",
    "name": "Ural Great",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2001
   },
   "eCSK": {
    "ab": "CSK",
    "name": "CSKA Moscow",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2021
   },
   "eWRO": {
    "ab": "WKS",
    "name": "Idea Slask",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2003
   },
   "eMES": {
    "ab": "MES",
    "name": "Krka Novo Mesto",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2003
   },
   "ePES": {
    "ab": "PES",
    "name": "Scavolini Pesaro",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2004
   },
   "eASV": {
    "ab": "ASV",
    "name": "ASVEL",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eOOS": {
    "ab": "OOS",
    "name": "Telindus Oostend",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2001
   },
   "eBER": {
    "ab": "BER",
    "name": "ALBA Berlin",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2024
   },
   "eTEL": {
    "ab": "MTA",
    "name": "Maccabi Tel Aviv",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "ePAR": {
    "ab": "PAR",
    "name": "Partizan",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eMAL": {
    "ab": "UNI",
    "name": "Unicaja Málaga",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2017
   },
   "ePAU": {
    "ab": "PAU",
    "name": "Pau-Orthez",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "ePAN": {
    "ab": "PAO",
    "name": "Panathinaikos",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eIST": {
    "ab": "EFS",
    "name": "Anadolu Efes",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eSIE": {
    "ab": "MPS",
    "name": "Mens Sana Siena",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2013
   },
   "ePAM": {
    "ab": "VBC",
    "name": "Valencia",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eROM": {
    "ab": "ROM",
    "name": "Virtus Roma",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2010
   },
   "eSOP": {
    "ab": "PRO",
    "name": "Asseco Prokom",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2012
   },
   "eBAM": {
    "ab": "BRO",
    "name": "Brose Bamberg",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2017
   },
   "eLIE": {
    "ab": "LRY",
    "name": "Lietuvos Rytas",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2013
   },
   "eSTR": {
    "ab": "SIG",
    "name": "Strasbourg",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eMIL": {
    "ab": "EA7",
    "name": "Olimpia Milano",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eDYN": {
    "ab": "DYN",
    "name": "Dynamo Moscow",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "eCOL": {
    "ab": "COL",
    "name": "RheinEnergie",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "eNAP": {
    "ab": "NAP",
    "name": "Eldo Napoli",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2006
   },
   "eJOV": {
    "ab": "CJB",
    "name": "DKV Joventut",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2008
   },
   "eARI": {
    "ab": "ARI",
    "name": "Aris",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2007
   },
   "eLEM": {
    "ab": "LMS",
    "name": "Le Mans",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2008
   },
   "eROA": {
    "ab": "ROA",
    "name": "Chorale Roanne",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2007
   },
   "eNAN": {
    "ab": "SLU",
    "name": "SLUC Nancy",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2011
   },
   "eNIO": {
    "ab": "PNI",
    "name": "Panionios",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2008
   },
   "eAVE": {
    "ab": "AVE",
    "name": "Air Avellino",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2008
   },
   "eMAR": {
    "ab": "MAR",
    "name": "Maroussi",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2009
   },
   "eOLD": {
    "ab": "EWE",
    "name": "EWE Baskets",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2009
   },
   "eORL": {
    "ab": "ORLN",
    "name": "Orléans",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2009
   },
   "eKHI": {
    "ab": "KHI",
    "name": "Khimki",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2020
   },
   "eCHO": {
    "ab": "CHO",
    "name": "Cholet Basket",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2010
   },
   "eCTU": {
    "ab": "CTU",
    "name": "Mapooro Cantu",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2012
   },
   "eGAL": {
    "ab": "GSO",
    "name": "Galatasaray",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2016
   },
   "eZAG": {
    "ab": "ZAG",
    "name": "Zagreb",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2011
   },
   "eBIL": {
    "ab": "BIL",
    "name": "Bilbao Basket",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2011
   },
   "eUNK": {
    "ab": "UNK",
    "name": "UNICS Kazan",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2021
   },
   "eCHL": {
    "ab": "ELA",
    "name": "Elan Chalon-Sur-Saone",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2012
   },
   "eBES": {
    "ab": "BJK",
    "name": "Beşiktaş",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eCED": {
    "ab": "CED",
    "name": "Cedevita Zagreb",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eNIK": {
    "ab": "BUD",
    "name": "Budivelnik Kiev",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2013
   },
   "eGSS": {
    "ab": "ZGA",
    "name": "Zielona Gora",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eMUN": {
    "ab": "BAY",
    "name": "Bayern Munich",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eRED": {
    "ab": "CZV",
    "name": "Crvena Zvezda",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eTIV": {
    "ab": "LOK",
    "name": "Lokomotiv Kuban",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eNTR": {
    "ab": "NAN",
    "name": "JSF Nanterre",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2013
   },
   "eLMG": {
    "ab": "LIM",
    "name": "Limoges CSP",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eKLA": {
    "ab": "NEP",
    "name": "Neptunas",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2014
   },
   "eNOV": {
    "ab": "NIZ",
    "name": "Nizhny Novgorod",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2014
   },
   "eSAS": {
    "ab": "DSS",
    "name": "Dinamo Sassari",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eZGO": {
    "ab": "TUR",
    "name": "Turow Zgorzelec",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2014
   },
   "eKSK": {
    "ab": "KSK",
    "name": "Karşıyaka",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2015
   },
   "eDAR": {
    "ab": "DTI",
    "name": "Darüşşafaka",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2018
   },
   "eCAN": {
    "ab": "HGC",
    "name": "Gran Canaria",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2018
   },
   "eDYR": {
    "ab": "ZEN",
    "name": "Zenit St Petersburg",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2021
   },
   "eMCO": {
    "ab": "ASM",
    "name": "AS Monaco",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2025
   },
   "ePRS": {
    "ab": "PBB",
    "name": "Paris Basketball",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eHTA": {
    "ab": "HTA",
    "name": "Hapoel Tel Aviv",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   },
   "eDUB": {
    "ab": "DUB",
    "name": "Dubai",
-   "lg": "EL"
+   "lg": "EL",
+   "last": 2026
   }
  },
  "nations": {

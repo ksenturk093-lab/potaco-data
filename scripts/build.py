@@ -498,7 +498,7 @@ def main():
         nice = NICE.get(c)
         ab, name = (nice if isinstance(nice, tuple) else (v["ab"], nice or v["alias"] or v["name"]))
         if ab in NBA_TEAMS: ab = ab + "*"
-        teams["e" + c] = {"ab": ab, "name": name, "lg": "EL"}
+        teams["e" + c] = {"ab": ab, "name": name, "lg": "EL", "last": v["season"]}
     used_nat = {l.split("|")[1] for l in lines}
     meta = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "players": len(lines),
             "notable": sum(l.endswith("|1") for l in lines), "teams": teams,
