@@ -35,7 +35,7 @@ def get(url, params=None, headers=None, tries=4, timeout=120, post=False):
             log("  hata:", e); time.sleep(5 * (i + 1))
     return None
 
-def sparql(q, tries=3):
+def sparql(q, tries=5):
     for i in range(tries):
         r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=180, post=len(q) > 1500)
         time.sleep(2)
@@ -44,7 +44,7 @@ def sparql(q, tries=3):
         try:
             return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
         except ValueError:
-            log("  Wikidata cevabi yarim kaldi, tekrar deneniyor"); time.sleep(20)
+            log("  Wikidata cevabi yarim kaldi, tekrar deneniyor"); time.sleep(30)
     raise RuntimeError("Wikidata sorgusu basarisiz: " + q[:120])
 
 qid = lambda u: u.rsplit("/", 1)[-1]
@@ -53,6 +53,39 @@ def norm(s):
     s = unicodedata.normalize("NFD", s.lower().replace("ı", "i"))
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9 ]", "", s.replace("-", " ")).strip()
+
+# ---------------------------------------------------------------- onbellek
+CACHE = os.path.join(OUT, "cache")
+
+def _enc(o):
+    if isinstance(o, set): return {"__set__": sorted(o)}
+    if isinstance(o, dict): return {k: _enc(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [_enc(v) for v in o]
+    return o
+
+def _dec(o):
+    if isinstance(o, dict):
+        if set(o) == {"__set__"}: return set(o["__set__"])
+        return {k: _dec(v) for k, v in o.items()}
+    if isinstance(o, list): return [_dec(v) for v in o]
+    return o
+
+def cached(name, fn):
+    """Kaynaktan cek; basarisiz olursa son basarili sonucu kullan."""
+    path = os.path.join(CACHE, name + ".json")
+    t = time.time()
+    try:
+        v = fn()
+        os.makedirs(CACHE, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f: json.dump(_enc(v), f, ensure_ascii=False)
+        log(f"[{name}] guncellendi ({time.time() - t:.0f} sn)")
+        return v
+    except Exception as e:
+        log(f"[{name}] kaynak basarisiz: {e}")
+        if os.path.exists(path):
+            log(f"[{name}] onceki kayit kullaniliyor")
+            with open(path, encoding="utf-8") as f: return _dec(json.load(f))
+        raise
 
 # ---------------------------------------------------------------- NBA takimlari
 NBA_TEAMS = {
@@ -110,7 +143,7 @@ def euroleague():
                                        "country": (p.get("country") or {}).get("name", ""),
                                        "ccode": (p.get("country") or {}).get("code", ""),
                                        "pos": set(), "clubs": set(), "seasons": set()})
-            d["clubs"].add(code); d["seasons"].add((y, code)); n += 1
+            d["clubs"].add(code); d["seasons"].add(f"{y}:{code}"); n += 1
             pn = (e.get("positionName") or "").lower()
             if pn: d["pos"].add(POS.get(pn, ""))
         log(f"EL {sc}: {n} oyuncu kaydi")
@@ -297,20 +330,30 @@ def allstars():
 # ---------------------------------------------------------------- birlestirme
 def main():
     os.makedirs(OUT, exist_ok=True)
-    clubs, people = euroleague()
-    if len(people) < 1000: sys.exit("EuroLeague verisi beklenenden az, durduruldu.")
-    P = wikidata_nba()
-    if len(P) < 3000: sys.exit("Wikidata NBA verisi beklenenden az, durduruldu.")
-    C = countries()
-    link, extra = match_el_to_wikidata(people, P)
+    def el():
+        c, p = euroleague()
+        if len(p) < 1000: raise RuntimeError("EuroLeague verisi beklenenden az")
+        return {"clubs": c, "people": p}
+    E = cached("euroleague", el); clubs, people = E["clubs"], E["people"]
+    def wd():
+        P = wikidata_nba()
+        if len(P) < 3000: raise RuntimeError("Wikidata NBA verisi beklenenden az")
+        return P
+    P = cached("wikidata_nba", wd)
+    C = cached("countries", countries)
+    M = cached("el_wikidata_match", lambda: dict(zip(("link", "extra"), match_el_to_wikidata(people, P))))
+    link, extra = M["link"], M["extra"]
 
-    nc = champions("Category:NBA champions navigational boxes")
-    ec = champions("Category:EuroLeague champions navigational boxes", lambda t: "Suproleague" not in t)
-    og = champions("Category:Basketball Olympic champions navigational boxes",
-                   lambda t: " men " in (" " + t.lower().replace("men's", "men") + " ") and not any(w in t.lower() for w in ("women", "youth", "girls", "boys", "winners")))
-    award_links = {k: award_navbox(ph) for k, ph in (("MVP", "NBA Most Valuable Player"), ("ROY", "NBA Rookie of the Year"))}
-    asr = allstars()
-    R = resolve(list(nc | ec | og | asr | award_links["MVP"] | award_links["ROY"]))
+    def wiki():
+        og_f = lambda t: " men " in (" " + t.lower().replace("men's", "men") + " ") and not any(w in t.lower() for w in ("women", "youth", "girls", "boys", "winners"))
+        return {"nc": champions("Category:NBA champions navigational boxes"),
+                "ec": champions("Category:EuroLeague champions navigational boxes", lambda t: "Suproleague" not in t),
+                "og": champions("Category:Basketball Olympic champions navigational boxes", og_f),
+                "awards": {k: award_navbox(ph) for k, ph in (("MVP", "NBA Most Valuable Player"), ("ROY", "NBA Rookie of the Year"))},
+                "asr": allstars()}
+    W = cached("wikipedia", wiki)
+    nc, ec, og, asr, award_links = W["nc"], W["ec"], W["og"], W["asr"], W["awards"]
+    R = cached("redirects", lambda: resolve(list(nc | ec | og | asr | award_links["MVP"] | award_links["ROY"])))
     nc, ec, og, asr = ({R.get(t, t) for t in s} for s in (nc, ec, og, asr))
     award_links = {k: {R.get(t, t) for t in v} for k, v in award_links.items()}
 
@@ -345,7 +388,7 @@ def main():
             if ioc and ioc not in C and d["country"]: C[ioc] = {"en": d["country"], "tr": d["country"]}
         r["pos"] |= {x for x in d["pos"] if x}
         r["teams"] |= {"e" + c for c in d["clubs"]}
-        r["elseasons"] = len({y for y, _ in d["seasons"]})
+        r["elseasons"] = len({x.split(":")[0] for x in d["seasons"]})
         alt = el_name(d["name"])
         if norm(alt) != norm(r["name"]): r["alias"].add(alt)
 
@@ -372,8 +415,17 @@ def main():
         lines.append("|".join([name, r["nat"] or "UNK", pos, " ".join(sorted(r["teams"])), " ".join(sorted(r["ach"])), alias, str(notable)]))
 
     teams = {c: {"ab": c, "name": NBA_FULL[c], "lg": "NBA"} for c in NBA_TEAMS}
+    NICE = {"ULK": "Fenerbahçe", "IST": "Anadolu Efes", "GAL": "Galatasaray", "BES": "Beşiktaş", "DAR": "Darüşşafaka",
+            "KSK": "Karşıyaka", "MIL": ("EA7", "Olimpia Milano"), "TEL": "Maccabi Tel Aviv", "FOR": "Fortitudo Bologna",
+            "RED": "Crvena Zvezda", "ZAL": "Žalgiris", "BER": "ALBA Berlin", "TRE": "Benetton Treviso", "ROM": "Virtus Roma",
+            "SIE": "Mens Sana Siena", "PAM": "Valencia", "MAL": "Unicaja Málaga", "ASV": "ASVEL", "HTA": "Hapoel Tel Aviv",
+            "LJU": "Olimpija Ljubljana", "PAO": "PAOK", "ORL": ("ORLN", "Orléans"), "CHA": ("CHRL", "Charleroi"),
+            "MUN": "Bayern Munich", "MCO": "AS Monaco", "PRS": "Paris Basketball", "JER": "Hapoel Jerusalem"}
     for c, v in clubs.items():
-        teams["e" + c] = {"ab": v["ab"], "name": v["alias"] or v["name"], "lg": "EL"}
+        nice = NICE.get(c)
+        ab, name = (nice if isinstance(nice, tuple) else (v["ab"], nice or v["alias"] or v["name"]))
+        if ab in NBA_TEAMS: ab = ab + "*"
+        teams["e" + c] = {"ab": ab, "name": name, "lg": "EL"}
     used_nat = {l.split("|")[1] for l in lines}
     meta = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "players": len(lines),
             "notable": sum(l.endswith("|1") for l in lines), "teams": teams,
