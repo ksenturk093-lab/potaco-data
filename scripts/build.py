@@ -1,0 +1,348 @@
+"""Potaco oyuncu verisi uretici.
+
+Kaynaklar:
+  - EuroLeague resmi API (2000-01'den bugune sezon kadrolari)
+  - Wikidata (NBA oyunculari, takimlar, milliyet, pozisyon, MVP / Yilin Caylagi)
+  - Wikipedia (NBA ve EuroLeague sampiyon kadrolari, olimpiyat altinlari, All-Star listesi)
+
+Cikti:
+  data/players.txt  -> satir basina: isim|ulke|pozisyon|takimlar|basarilar|takma adlar|onemli(1/0)
+  data/meta.json    -> takim ve ulke adlari, uretim tarihi, sayilar
+"""
+import json, os, re, sys, time, unicodedata, datetime
+from collections import defaultdict
+import requests
+
+UA = {"User-Agent": "PotacoDataBot/1.0 (https://github.com/ksenturk093-lab/potaco-data; basketball trivia game data)"}
+WD = "https://query.wikidata.org/sparql"
+WP = "https://en.wikipedia.org/w/api.php"
+EL = "https://api-live.euroleague.net/v2/competitions/E/seasons"
+OUT = os.path.join(os.path.dirname(__file__), "..", "data")
+S = requests.Session(); S.headers.update(UA)
+
+def log(*a):
+    print(*a, flush=True)
+
+def get(url, params=None, headers=None, tries=4, timeout=120):
+    for i in range(tries):
+        try:
+            r = S.get(url, params=params, headers=headers, timeout=timeout)
+            if r.status_code == 429 or r.status_code >= 500:
+                wait = int(r.headers.get("Retry-After", "0") or 0) or 10 * (i + 1)
+                log(f"  {r.status_code}, {wait}s bekleniyor"); time.sleep(wait); continue
+            return r
+        except requests.RequestException as e:
+            log("  hata:", e); time.sleep(5 * (i + 1))
+    return None
+
+def sparql(q):
+    r = get(WD, {"query": q, "format": "json"}, {"Accept": "application/sparql-results+json"}, timeout=300)
+    if r is None or not r.ok:
+        raise RuntimeError(f"Wikidata sorgusu basarisiz: {r.status_code if r else 'yok'} {r.text[:300] if r else ''}")
+    time.sleep(2)
+    return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+
+qid = lambda u: u.rsplit("/", 1)[-1]
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower().replace("ı", "i"))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9 ]", "", s.replace("-", " ")).strip()
+
+# ---------------------------------------------------------------- NBA takimlari
+NBA_TEAMS = {
+ "ATL": ["Atlanta Hawks", "St. Louis Hawks", "Milwaukee Hawks", "Tri-Cities Blackhawks"],
+ "BOS": ["Boston Celtics"], "BKN": ["Brooklyn Nets", "New Jersey Nets", "New York Nets"],
+ "CHA": ["Charlotte Hornets", "Charlotte Bobcats"], "CHI": ["Chicago Bulls"], "CLE": ["Cleveland Cavaliers"],
+ "DAL": ["Dallas Mavericks"], "DEN": ["Denver Nuggets"], "DET": ["Detroit Pistons", "Fort Wayne Pistons"],
+ "GSW": ["Golden State Warriors", "San Francisco Warriors", "Philadelphia Warriors"],
+ "HOU": ["Houston Rockets", "San Diego Rockets"], "IND": ["Indiana Pacers"],
+ "LAC": ["Los Angeles Clippers", "LA Clippers", "San Diego Clippers", "Buffalo Braves"],
+ "LAL": ["Los Angeles Lakers", "Minneapolis Lakers"], "MEM": ["Memphis Grizzlies", "Vancouver Grizzlies"],
+ "MIA": ["Miami Heat"], "MIL": ["Milwaukee Bucks"], "MIN": ["Minnesota Timberwolves"],
+ "NOP": ["New Orleans Pelicans", "New Orleans Hornets", "New Orleans/Oklahoma City Hornets"],
+ "NYK": ["New York Knicks"], "OKC": ["Oklahoma City Thunder", "Seattle SuperSonics"],
+ "ORL": ["Orlando Magic"], "PHI": ["Philadelphia 76ers", "Syracuse Nationals"], "PHX": ["Phoenix Suns"],
+ "POR": ["Portland Trail Blazers"], "SAC": ["Sacramento Kings", "Kansas City Kings", "Kansas City-Omaha Kings", "Cincinnati Royals", "Rochester Royals"],
+ "SAS": ["San Antonio Spurs"], "TOR": ["Toronto Raptors"], "UTA": ["Utah Jazz", "New Orleans Jazz"],
+ "WAS": ["Washington Wizards", "Washington Bullets", "Capital Bullets", "Baltimore Bullets", "Chicago Packers", "Chicago Zephyrs"],
+}
+NBA_NAME = {norm(n): c for c, ns in NBA_TEAMS.items() for n in ns}
+NBA_FULL = {c: ns[0] for c, ns in NBA_TEAMS.items()}
+
+# Wikidata kulup adi -> EuroLeague kulubu bulmak icin anahtar kelimeler (2000 oncesi kariyerler icin)
+EURO_KEYS = ["fenerbahce", "efes", "real madrid", "barcelona", "cska", "olympiacos", "olympiakos", "panathinaikos",
+             "maccabi tel aviv", "zalgiris", "olimpia milano", "baskonia", "tau ceramica", "partizan", "crvena zvezda",
+             "red star", "monaco", "bayern", "virtus bologna", "valencia", "galatasaray", "darussafaka", "unicaja",
+             "khimki", "unics", "lokomotiv kuban", "asvel", "alba berlin", "brose", "bamberg", "zenit", "cibona",
+             "olimpija", "benetton", "treviso", "montepaschi", "mens sana", "joventut", "aek", "paok", "ulker", "besiktas",
+             "hapoel tel aviv", "paris basketball", "dubai"]
+
+POS = {"point guard": "G", "shooting guard": "G", "guard": "G", "combo guard": "G", "swingman": "GF",
+       "small forward": "F", "power forward": "F", "forward": "F", "point forward": "F",
+       "center": "C", "centre": "C", "forward-center": "FC", "forward center": "FC", "guard-forward": "GF"}
+
+# ---------------------------------------------------------------- 1. EuroLeague API
+def euroleague():
+    clubs, people = {}, {}
+    year = datetime.date.today().year
+    for y in range(2000, year + 1):
+        sc = f"E{y}"
+        r = get(f"{EL}/{sc}/clubs")
+        if r is None or not r.ok:
+            log(f"EL {sc}: kulup listesi yok ({r.status_code if r else '-'})"); continue
+        data = r.json().get("data", [])
+        if not data: continue
+        log(f"EL {sc}: {len(data)} kulup")
+        for c in data:
+            code = c["code"]
+            clubs[code] = {"name": c.get("name") or code, "ab": c.get("tvCode") or code, "alias": c.get("clubPermanentAlias") or "", "season": y}
+            rr = get(f"{EL}/{sc}/clubs/{code}/people")
+            if rr is None or not rr.ok: continue
+            for e in rr.json():
+                if e.get("type") != "J": continue
+                p = e["person"]; pc = p["code"]
+                d = people.setdefault(pc, {"name": p.get("name", ""), "birth": (p.get("birthDate") or "")[:10],
+                                           "country": (p.get("country") or {}).get("name", ""),
+                                           "ccode": (p.get("country") or {}).get("code", ""),
+                                           "pos": set(), "clubs": set(), "seasons": set()})
+                d["clubs"].add(code); d["seasons"].add((y, code))
+                pn = (e.get("positionName") or "").lower()
+                if pn: d["pos"].add(POS.get(pn, ""))
+            time.sleep(0.15)
+    log(f"EuroLeague: {len(clubs)} kulup, {len(people)} oyuncu")
+    return clubs, people
+
+def el_name(raw):
+    if "," in raw:
+        last, first = [x.strip() for x in raw.split(",", 1)]
+        raw = f"{first} {last}".strip()
+    def cap(w):
+        w = w.lower()
+        if w.startswith("mc") and len(w) > 2: return "Mc" + w[2:].capitalize()
+        if "'" in w: return "'".join(x.capitalize() for x in w.split("'"))
+        return "-".join(x.capitalize() for x in w.split("-"))
+    return " ".join(cap(w) for w in raw.split())
+
+# ---------------------------------------------------------------- 2. Wikidata
+NBA_PLAYERS = "?t wdt:P118 wd:Q155223 . ?p wdt:P54 ?t ; wdt:P106 wd:Q3665646 ."
+
+def wikidata_nba():
+    P = {}
+    for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth ?art ?links WHERE {{ {NBA_PLAYERS}
+        OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} OPTIONAL {{ ?p wdt:P569 ?birth }}
+        OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
+        OPTIONAL {{ ?p wikibase:sitelinks ?links }} }}"""):
+        q = qid(r["p"])
+        P.setdefault(q, {"name": r.get("l", ""), "birth": r.get("birth", "")[:10], "title": "", "links": int(r.get("links", 0)),
+                         "nat": "", "nat2": "", "pos": set(), "nba": set(), "euro": set(), "ach": set(), "alias": set()})
+        if r.get("art"): P[q]["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
+    log(f"Wikidata NBA oyuncusu: {len(P)}")
+    for r in sparql(f"""SELECT DISTINCT ?p ?team ?tl WHERE {{ {NBA_PLAYERS} ?p wdt:P54 ?team . ?team rdfs:label ?tl FILTER(LANG(?tl)="en") }}"""):
+        p = P.get(qid(r["p"]))
+        if not p: continue
+        n = norm(r["tl"])
+        if n in NBA_NAME: p["nba"].add(NBA_NAME[n])
+        else:
+            for k in EURO_KEYS:
+                if k in n: p["euro"].add(k); break
+    for prop, key in (("P1532", "nat"), ("P27", "nat2")):
+        for r in sparql(f"""SELECT DISTINCT ?p ?ioc WHERE {{ {NBA_PLAYERS} ?p wdt:{prop} ?c . ?c wdt:P984 ?ioc }}"""):
+            p = P.get(qid(r["p"]))
+            if p and not p[key]: p[key] = r["ioc"]
+    for r in sparql(f"""SELECT DISTINCT ?p ?pl WHERE {{ {NBA_PLAYERS} ?p wdt:P413 ?pos . ?pos rdfs:label ?pl FILTER(LANG(?pl)="en") }}"""):
+        p = P.get(qid(r["p"]))
+        if p and POS.get(r["pl"].lower()): p["pos"].add(POS[r["pl"].lower()])
+    for r in sparql(f"""SELECT DISTINCT ?p ?a WHERE {{ {NBA_PLAYERS} VALUES ?a {{ wd:Q222047 wd:Q644357 }} ?p wdt:P166 ?a }}"""):
+        p = P.get(qid(r["p"]))
+        if p: p["ach"].add({"Q222047": "MVP", "Q644357": "ROY"}[qid(r["a"])])
+    for r in sparql(f"""SELECT DISTINCT ?p ?al WHERE {{ {NBA_PLAYERS} ?p skos:altLabel ?al FILTER(LANG(?al)="en") }}"""):
+        p = P.get(qid(r["p"]))
+        if p and len(r["al"]) < 40: p["alias"].add(r["al"])
+    return P
+
+def countries():
+    C = {}
+    for r in sparql("""SELECT ?ioc ?en ?tr ?dem WHERE { ?c wdt:P984 ?ioc . OPTIONAL { ?c rdfs:label ?en FILTER(LANG(?en)="en") }
+        OPTIONAL { ?c rdfs:label ?tr FILTER(LANG(?tr)="tr") } }"""):
+        C.setdefault(r["ioc"], {"en": r.get("en", r["ioc"]), "tr": r.get("tr", r.get("en", r["ioc"]))})
+    return C
+
+def match_el_to_wikidata(people, P):
+    """EuroLeague oyuncularini dogum tarihi + soyadi ile Wikidata'ya esle."""
+    by_birth = defaultdict(list)
+    for q, p in P.items():
+        if p["birth"]: by_birth[p["birth"]].append(q)
+    extra = {}
+    need = sorted({d["birth"] for d in people.values() if d["birth"]})
+    for i in range(0, len(need), 150):
+        vals = " ".join(f'"{b}T00:00:00Z"^^xsd:dateTime' for b in need[i:i + 150])
+        for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth ?art ?links ?ioc WHERE {{ VALUES ?birth {{ {vals} }} ?p wdt:P569 ?birth ; wdt:P106 wd:Q3665646 .
+            OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
+            OPTIONAL {{ ?p wikibase:sitelinks ?links }} OPTIONAL {{ ?p wdt:P1532 ?c . ?c wdt:P984 ?ioc }} }}"""):
+            q = qid(r["p"])
+            if q in P or q in extra: continue
+            extra[q] = {"name": r.get("l", ""), "birth": r["birth"][:10], "links": int(r.get("links", 0)), "nat": r.get("ioc", ""),
+                        "title": requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ") if r.get("art") else ""}
+            by_birth[r["birth"][:10]].append(q)
+    log(f"Dogum tarihiyle bulunan ek Wikidata kaydi: {len(extra)}")
+    link, hit = {}, 0
+    for pc, d in people.items():
+        last = norm(d["name"].split(",")[0]).split()
+        best = None
+        for q in by_birth.get(d["birth"], []):
+            nm = norm((P.get(q) or extra.get(q))["name"])
+            if last and any(w in nm.split() for w in last): best = q; break
+        if best: link[pc] = best; hit += 1
+    log(f"EuroLeague-Wikidata eslesmesi: {hit}/{len(people)}")
+    return link, extra
+
+# ---------------------------------------------------------------- 3. Wikipedia
+def wp(params):
+    r = get(WP, dict(params, format="json", formatversion=2))
+    r.raise_for_status(); time.sleep(0.3); return r.json()
+
+def cat_members(cat):
+    out, cont = [], {}
+    while True:
+        j = wp(dict(action="query", list="categorymembers", cmtitle=cat, cmlimit=500, cmnamespace=10, **cont))
+        out += [m["title"] for m in j["query"]["categorymembers"]]
+        if "continue" not in j: return out
+        cont = j["continue"]
+
+def page_text(titles):
+    out = {}
+    for i in range(0, len(titles), 40):
+        j = wp(dict(action="query", prop="revisions", rvprop="content", rvslots="main", titles="|".join(titles[i:i + 40])))
+        for p in j["query"]["pages"]:
+            if "revisions" in p: out[p["title"]] = p["revisions"][0]["slots"]["main"]["content"]
+    return out
+
+def roster_links(txt):
+    """Sablonun sadece list1 (oyuncular) bolumundeki baglantilar."""
+    m = re.search(r"\|\s*list1\s*=(.*?)(?:\n\s*\|\s*(?:list2|group2|below)\s*=|\Z)", txt, re.S)
+    body = m.group(1) if m else ""
+    return [l.split("|")[0].strip() for l in re.findall(r"\[\[([^\]]+)\]\]", body)
+            if not l.lower().startswith(("file:", "image:"))]
+
+def resolve(titles):
+    """Yonlendirmeleri asil makale adina cevir."""
+    res = {}
+    titles = list(set(t.replace("_", " ") for t in titles))
+    for i in range(0, len(titles), 50):
+        j = wp(dict(action="query", titles="|".join(titles[i:i + 50]), redirects=1))
+        norm_map = {n["from"]: n["to"] for n in j["query"].get("normalized", [])}
+        red = {r["from"]: r["to"] for r in j["query"].get("redirects", [])}
+        for t in titles[i:i + 50]:
+            a = norm_map.get(t, t); res[t] = red.get(a, a)
+    return res
+
+def champions(cat, filt=None):
+    tl = [t for t in cat_members(cat) if (filt is None or filt(t))]
+    txt = page_text(tl)
+    names = set()
+    for t, x in txt.items(): names.update(roster_links(x))
+    log(f"{cat}: {len(tl)} sablon, {len(names)} oyuncu baglantisi")
+    return names
+
+def allstars():
+    names, cont = set(), {}
+    while True:
+        j = wp(dict(action="query", prop="links", titles="List of NBA All-Stars", plnamespace=0, pllimit=500, **cont))
+        for p in j["query"]["pages"]:
+            names.update(l["title"] for l in p.get("links", []))
+        if "continue" not in j: break
+        cont = j["continue"]
+    log(f"All-Star listesi: {len(names)} baglanti")
+    return names
+
+# ---------------------------------------------------------------- birlestirme
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    clubs, people = euroleague()
+    if len(people) < 1000: sys.exit("EuroLeague verisi beklenenden az, durduruldu.")
+    P = wikidata_nba()
+    if len(P) < 3000: sys.exit("Wikidata NBA verisi beklenenden az, durduruldu.")
+    C = countries()
+    link, extra = match_el_to_wikidata(people, P)
+
+    nc = champions("Category:NBA champions navigational boxes")
+    ec = champions("Category:EuroLeague champions navigational boxes", lambda t: "Suproleague" not in t)
+    og = champions("Category:Basketball Olympic champions navigational boxes", lambda t: "women" not in t.lower())
+    asr = allstars()
+    R = resolve(list(nc | ec | og | asr))
+    nc, ec, og, asr = ({R.get(t, t) for t in s} for s in (nc, ec, og, asr))
+
+    # EuroLeague kulup kodlari: Wikidata anahtar kelimesi -> EL kulup kodu
+    def club_for(key):
+        cands = [(v["season"], c) for c, v in clubs.items() if key in norm(v["name"] + " " + v["alias"])]
+        return max(cands)[1] if cands else None
+    key2club = {k: club_for(k) for k in EURO_KEYS}
+
+    rows = {}
+    def row(key):
+        return rows.setdefault(key, {"name": "", "nat": "", "pos": set(), "teams": set(), "ach": set(), "alias": set(),
+                                     "links": 0, "elseasons": 0, "title": ""})
+    for q, p in P.items():
+        if not p["name"] or not p["nba"]: continue
+        r = row(q); r.update(name=p["name"], nat=p["nat"] or p["nat2"], links=p["links"], title=p["title"])
+        r["pos"] |= p["pos"]; r["teams"] |= p["nba"]; r["ach"] |= p["ach"]; r["alias"] |= p["alias"]
+        for k in p["euro"]:
+            if key2club.get(k): r["teams"].add("e" + key2club[k])
+    for pc, d in people.items():
+        q = link.get(pc)
+        key = q or ("el" + pc)
+        r = row(key)
+        if not r["name"]:
+            w = (P.get(q) or extra.get(q) or {}) if q else {}
+            r["name"] = w.get("name") or el_name(d["name"])
+            r["links"] = w.get("links", 0); r["title"] = w.get("title", "")
+            r["nat"] = w.get("nat", "")
+        if not r["nat"]:
+            ioc = d["ccode"] if d["ccode"] in C else next((k for k, v in C.items() if v["en"] == d["country"]), d["ccode"])
+            r["nat"] = ioc
+            if ioc and ioc not in C and d["country"]: C[ioc] = {"en": d["country"], "tr": d["country"]}
+        r["pos"] |= {x for x in d["pos"] if x}
+        r["teams"] |= {"e" + c for c in d["clubs"]}
+        r["elseasons"] = len({y for y, _ in d["seasons"]})
+        alt = el_name(d["name"])
+        if norm(alt) != norm(r["name"]): r["alias"].add(alt)
+
+    for r in rows.values():
+        t = r["title"]
+        if t in nc: r["ach"].add("NC")
+        if t in ec: r["ach"].add("EC")
+        if t in og: r["ach"].add("OG")
+        if t in asr and any(x[0] != "e" for x in r["teams"]): r["ach"].add("AS")
+
+    lines, used = [], set()
+    for r in sorted(rows.values(), key=lambda r: (-r["links"], r["name"])):
+        if not r["name"] or not r["teams"]: continue
+        name = r["name"].replace("|", " ").strip()
+        if name in used:
+            continue
+        used.add(name)
+        pos = "".join(x for x in "GFC" if any(x in p for p in r["pos"])) or "F"
+        notable = 1 if (r["links"] >= 12 or r["ach"] or r["elseasons"] >= 3) else 0
+        alias = ";".join(sorted(a.replace("|", " ").replace(";", " ") for a in r["alias"] if a != name))[:200]
+        lines.append("|".join([name, r["nat"] or "UNK", pos, " ".join(sorted(r["teams"])), " ".join(sorted(r["ach"])), alias, str(notable)]))
+
+    teams = {c: {"ab": c, "name": NBA_FULL[c], "lg": "NBA"} for c in NBA_TEAMS}
+    for c, v in clubs.items():
+        teams["e" + c] = {"ab": v["ab"], "name": v["alias"] or v["name"], "lg": "EL"}
+    used_nat = {l.split("|")[1] for l in lines}
+    meta = {"generated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "players": len(lines),
+            "notable": sum(l.endswith("|1") for l in lines), "teams": teams,
+            "nations": {k: v for k, v in C.items() if k in used_nat},
+            "sources": ["EuroLeague API (api-live.euroleague.net)", "Wikidata (CC0)", "Wikipedia (CC BY-SA)"]}
+    with open(os.path.join(OUT, "players.txt"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
+    with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as f: json.dump(meta, f, ensure_ascii=False, indent=1)
+    cnt = defaultdict(int)
+    for l in lines:
+        for a in l.split("|")[4].split(): cnt[a] += 1
+    log(f"BITTI: {len(lines)} oyuncu, {meta['notable']} onemli, basarilar: {dict(cnt)}")
+    for nm in ["LeBron James", "Hidayet Türkoğlu", "Mehmet Okur", "Melih Mahmutoğlu", "Vasilije Micić", "Luka Dončić", "Šarūnas Jasikevičius", "Kostas Sloukas"]:
+        log("  ornek:", next((l for l in lines if l.startswith(nm + "|")), nm + " YOK"))
+
+if __name__ == "__main__":
+    main()
