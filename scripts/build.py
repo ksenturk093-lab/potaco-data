@@ -70,25 +70,35 @@ def _dec(o):
     if isinstance(o, list): return [_dec(v) for v in o]
     return o
 
+def load(name):
+    """Onbellekteki kayit ve yasi (gun). Tarih dosyanin icinde tutulur, cunku git dosya tarihlerini korumaz."""
+    path = os.path.join(CACHE, name + ".json")
+    if not os.path.exists(path): return None, 1e9
+    with open(path, encoding="utf-8") as f: raw = json.load(f)
+    if isinstance(raw, dict) and "_saved" in raw:
+        return _dec(raw["v"]), (time.time() - raw["_saved"]) / 86400
+    return _dec(raw), 1e9  # eski bicim: tarihi bilinmiyor
+
 def cached(name, fn, max_age_days=0):
     """Kaynaktan cek; basarisiz olursa son basarili sonucu kullan.
     max_age_days > 0 ise bu kadar yeni bir kayit varsa kaynaga hic gitme."""
     path = os.path.join(CACHE, name + ".json")
     t = time.time()
-    if max_age_days and os.path.exists(path) and (t - os.path.getmtime(path)) < max_age_days * 86400:
-        log(f"[{name}] yakin tarihli kayit kullaniliyor")
-        with open(path, encoding="utf-8") as f: return _dec(json.load(f))
+    old, age = load(name)
+    if max_age_days and old is not None and age < max_age_days:
+        log(f"[{name}] {age:.1f} gunluk kayit kullaniliyor")
+        return old
     try:
         v = fn()
         os.makedirs(CACHE, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f: json.dump(_enc(v), f, ensure_ascii=False)
+        with open(path, "w", encoding="utf-8") as f: json.dump({"_saved": time.time(), "v": _enc(v)}, f, ensure_ascii=False)
         log(f"[{name}] guncellendi ({time.time() - t:.0f} sn)")
         return v
     except Exception as e:
         log(f"[{name}] kaynak basarisiz: {e}")
-        if os.path.exists(path):
+        if old is not None:
             log(f"[{name}] onceki kayit kullaniliyor")
-            with open(path, encoding="utf-8") as f: return _dec(json.load(f))
+            return old
         raise
 
 # ---------------------------------------------------------------- NBA takimlari
@@ -125,11 +135,14 @@ POS = {"point guard": "G", "shooting guard": "G", "guard": "G", "combo guard": "
        "center": "C", "centre": "C", "forward-center": "FC", "forward center": "FC", "guard-forward": "GF"}
 
 # ---------------------------------------------------------------- 1. EuroLeague API
-def euroleague():
-    clubs, people = {}, {}
+def euroleague(prev=None):
+    """Gecmis sezonlar degismez: onceki kayit varsa sadece son iki sezonu (ve eksikleri) cek."""
+    prev = prev or {}
+    clubs, people, done = prev.get("clubs", {}), prev.get("people", {}), set(prev.get("done", []))
     year = datetime.date.today().year
     for y in range(2000, year + 1):
         sc = f"E{y}"
+        if sc in done and y < year - 1: continue
         r = get(f"{EL}/{sc}/people", {"personType": "J"})
         if r is None or not r.ok:
             log(f"EL {sc}: kadro yok ({r.status_code if r else '-'})"); continue
@@ -150,10 +163,11 @@ def euroleague():
             d["clubs"].add(code); d["seasons"].add(f"{y}:{code}"); n += 1
             pn = (e.get("positionName") or "").lower()
             if pn: d["pos"].add(POS.get(pn, ""))
+        if n: done.add(sc)
         log(f"EL {sc}: {n} oyuncu kaydi")
         time.sleep(2)
     log(f"EuroLeague: {len(clubs)} kulup, {len(people)} oyuncu")
-    return clubs, people
+    return {"clubs": clubs, "people": people, "done": done}
 
 def el_name(raw):
     if "," in raw:
@@ -169,51 +183,58 @@ def el_name(raw):
 # ---------------------------------------------------------------- 2. Wikidata
 NBA_PLAYERS = "?t wdt:P118 wd:Q155223 . ?p wdt:P54 ?t ; wdt:P106 wd:Q3665646 ."
 
-def wikidata_nba():
-    P = {}
-    for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth ?art ?links WHERE {{ {NBA_PLAYERS}
-        OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} OPTIONAL {{ ?p wdt:P569 ?birth }}
-        OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
-        OPTIONAL {{ ?p wikibase:sitelinks ?links }} }}"""):
+def wd_all_ids():
+    return sorted({qid(r["p"]) for r in sparql(f"""SELECT DISTINCT ?p WHERE {{ {NBA_PLAYERS} }}""")})
+
+def wd_active_ids():
+    """NBA takimiyla bitis tarihi olmayan kaydi bulunan, 42 yasindan genc oyuncular (aktif sayilir)."""
+    y = datetime.date.today().year - 42
+    rows = sparql(f"""SELECT DISTINCT ?p WHERE {{ ?p p:P54 ?st . ?st ps:P54 ?t . ?t wdt:P118 wd:Q155223 .
+        FILTER NOT EXISTS {{ ?st pq:P582 ?e }} ?p wdt:P106 wd:Q3665646 ; wdt:P569 ?b . FILTER(YEAR(?b) >= {y}) }}""")
+    return sorted({qid(r["p"]) for r in rows})
+
+def wd_details(ids, P):
+    """Verilen oyuncularin bilgilerini Wikidata'dan bastan cekip P icine yaz (eskisinin yerine)."""
+    ids = sorted(ids)
+    def batched(body, n=300):
+        for i in range(0, len(ids), n):
+            vals = " ".join("wd:" + q for q in ids[i:i + n])
+            yield from sparql(f"""SELECT DISTINCT * WHERE {{ VALUES ?p {{ {vals} }} {body} }}""")
+    fresh = {}
+    for r in batched("""OPTIONAL { ?p rdfs:label ?l FILTER(LANG(?l)="en") } OPTIONAL { ?p wdt:P569 ?birth }
+        OPTIONAL { ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> } OPTIONAL { ?p wikibase:sitelinks ?links }"""):
         q = qid(r["p"])
-        P.setdefault(q, {"name": r.get("l", ""), "birth": r.get("birth", "")[:10], "title": "", "links": int(r.get("links", 0)),
-                         "nat": "", "nat2": "", "pos": set(), "nba": set(), "euro": set(), "ach": set(), "alias": set()})
-        if r.get("art"): P[q]["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
-    log(f"Wikidata NBA oyuncusu: {len(P)}")
-    pairs = sparql(f"""SELECT DISTINCT ?p ?team WHERE {{ {NBA_PLAYERS} ?p wdt:P54 ?team . }}""")
+        d = fresh.setdefault(q, {"name": r.get("l", ""), "birth": r.get("birth", "")[:10], "title": "", "links": int(r.get("links", 0) or 0),
+                                 "nat": "", "nat2": "", "pos": set(), "nba": set(), "euro": set(), "ach": set(), "alias": set()})
+        if r.get("art"): d["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
+    pairs = list(batched("?p wdt:P54 ?team ."))
     tids = sorted({qid(r["team"]) for r in pairs})
     tlabel = {}
     for i in range(0, len(tids), 400):
         vals = " ".join("wd:" + t for t in tids[i:i + 400])
         for r in sparql(f"""SELECT ?team ?tl WHERE {{ VALUES ?team {{ {vals} }} ?team rdfs:label ?tl FILTER(LANG(?tl)="en") }}"""):
             tlabel[qid(r["team"])] = norm(r["tl"])
-    log(f"  {len(pairs)} oyuncu-takim eslesmesi, {len(tids)} farkli takim")
     for r in pairs:
-        p = P.get(qid(r["p"])); n = tlabel.get(qid(r["team"]), "")
-        if not p or not n: continue
-        if n in NBA_NAME: p["nba"].add(NBA_NAME[n]); continue
+        d = fresh.get(qid(r["p"])); n = tlabel.get(qid(r["team"]), "")
+        if not d or not n: continue
+        if n in NBA_NAME: d["nba"].add(NBA_NAME[n]); continue
         for k in EURO_KEYS:
-            if k in n: p["euro"].add(k); break
-    log(f"  NBA takimi olan: {sum(1 for p in P.values() if p['nba'])}, Avrupa kulubu olan: {sum(1 for p in P.values() if p['euro'])}")
-    ids = sorted(P)
-    def batched(body):
-        for i in range(0, len(ids), 400):
-            vals = " ".join("wd:" + q for q in ids[i:i + 400])
-            yield from sparql(f"""SELECT DISTINCT * WHERE {{ VALUES ?p {{ {vals} }} {body} }}""")
+            if k in n: d["euro"].add(k); break
     for prop, key in (("P1532", "nat"), ("P27", "nat2")):
         for r in batched(f"?p wdt:{prop} ?c . ?c wdt:P984 ?ioc ."):
-            p = P.get(qid(r["p"]))
-            if p and not p[key]: p[key] = r["ioc"]
+            d = fresh.get(qid(r["p"]))
+            if d and not d[key]: d[key] = r["ioc"]
     for r in batched('?p wdt:P413 ?pos . ?pos rdfs:label ?pl FILTER(LANG(?pl)="en")'):
-        p = P.get(qid(r["p"]))
-        if p and POS.get(r["pl"].lower()): p["pos"].add(POS[r["pl"].lower()])
+        d = fresh.get(qid(r["p"]))
+        if d and POS.get(r["pl"].lower()): d["pos"].add(POS[r["pl"].lower()])
     for r in batched("VALUES ?a { wd:Q222047 wd:Q644357 } ?p wdt:P166 ?a ."):
-        p = P.get(qid(r["p"]))
-        if p: p["ach"].add({"Q222047": "MVP", "Q644357": "ROY"}[qid(r["a"])])
+        d = fresh.get(qid(r["p"]))
+        if d: d["ach"].add({"Q222047": "MVP", "Q644357": "ROY"}[qid(r["a"])])
     for r in batched('?p skos:altLabel ?al FILTER(LANG(?al)="en")'):
-        p = P.get(qid(r["p"]))
-        if p and len(r["al"]) < 40: p["alias"].add(r["al"])
-    log(f"  milliyeti olan: {sum(1 for p in P.values() if p['nat'] or p['nat2'])}, pozisyonu olan: {sum(1 for p in P.values() if p['pos'])}")
+        d = fresh.get(qid(r["p"]))
+        if d and len(r["al"]) < 40: d["alias"].add(r["al"])
+    if len(fresh) < len(ids) * 0.9: raise RuntimeError(f"Wikidata eksik cevap verdi ({len(fresh)}/{len(ids)})")
+    P.update(fresh)
     return P
 
 def countries():
@@ -223,41 +244,55 @@ def countries():
         C.setdefault(r["ioc"], {"en": r.get("en", r["ioc"]), "tr": r.get("tr", r.get("en", r["ioc"]))})
     return C
 
-def match_el_to_wikidata(people, P):
-    """EuroLeague oyuncularini dogum tarihi + soyadi ile Wikidata'ya esle."""
+def match_el_to_wikidata(people, P, prev=None):
+    """EuroLeague oyuncularini dogum tarihi + soyadi ile Wikidata'ya esle. Daha once denenenleri tekrar deneme."""
+    prev = prev or {}
+    link = dict(prev.get("link", {}))
+    tried = set(prev.get("tried", link.keys()))
+    extra = {q: v for q, v in prev.get("extra", {}).items() if q in set(link.values())}
+    todo = {pc: d for pc, d in people.items() if pc not in tried}
+    log(f"Eslestirilecek yeni EuroLeague oyuncusu: {len(todo)} (daha once denenen: {len(tried)})")
     by_birth = defaultdict(list)
     for q, p in P.items():
-        if p["birth"]: by_birth[p["birth"]].append(q)
-    extra = {}
-    need = sorted({d["birth"] for d in people.values() if d["birth"]})
+        if p.get("birth"): by_birth[p["birth"]].append(q)
+    cand = {}
+    need = sorted({d["birth"] for d in todo.values() if d["birth"]})
     for i in range(0, len(need), 60):
         vals = " ".join(f'"{b}T00:00:00Z"^^xsd:dateTime' for b in need[i:i + 60])
         for r in sparql(f"""SELECT DISTINCT ?p ?l ?birth WHERE {{ VALUES ?birth {{ {vals} }} ?p wdt:P569 ?birth . ?p wdt:P106 wd:Q3665646 .
             OPTIONAL {{ ?p rdfs:label ?l FILTER(LANG(?l)="en") }} }}"""):
             q = qid(r["p"])
-            if q in P or q in extra: continue
-            extra[q] = {"name": r.get("l", ""), "birth": r["birth"][:10], "links": 0, "nat": "", "title": ""}
+            if q in P or q in cand: continue
+            cand[q] = {"name": r.get("l", ""), "birth": r["birth"][:10], "links": 0, "nat": "", "title": ""}
             by_birth[r["birth"][:10]].append(q)
-    ids = sorted(extra)
-    for i in range(0, len(ids), 300):
-        vals = " ".join("wd:" + q for q in ids[i:i + 300])
+    new = {}
+    for pc, d in todo.items():
+        last = norm(d["name"].split(",")[0]).split()
+        for q in by_birth.get(d["birth"], []):
+            nm = norm((P.get(q) or cand.get(q) or extra.get(q) or {}).get("name", ""))
+            if last and any(w in nm.split() for w in last):
+                new[pc] = q; break
+    need_info = sorted({q for q in new.values() if q in cand and q not in extra})
+    for i in range(0, len(need_info), 300):
+        vals = " ".join("wd:" + q for q in need_info[i:i + 300])
         for r in sparql(f"""SELECT ?p ?art ?links ?ioc WHERE {{ VALUES ?p {{ {vals} }} OPTIONAL {{ ?art schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
             OPTIONAL {{ ?p wikibase:sitelinks ?links }} OPTIONAL {{ ?p wdt:P1532 ?c . ?c wdt:P984 ?ioc }} }}"""):
-            e = extra[qid(r["p"])]
+            e = cand[qid(r["p"])]
             if r.get("art"): e["title"] = requests.utils.unquote(r["art"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
             e["links"] = int(r.get("links", 0) or 0)
             if r.get("ioc") and not e["nat"]: e["nat"] = r["ioc"]
-    log(f"Dogum tarihiyle bulunan ek Wikidata kaydi: {len(extra)}")
-    link, hit = {}, 0
-    for pc, d in people.items():
-        last = norm(d["name"].split(",")[0]).split()
-        best = None
-        for q in by_birth.get(d["birth"], []):
-            nm = norm((P.get(q) or extra.get(q))["name"])
-            if last and any(w in nm.split() for w in last): best = q; break
-        if best: link[pc] = best; hit += 1
-    log(f"EuroLeague-Wikidata eslesmesi: {hit}/{len(people)}")
-    return link, extra
+    for q in need_info: extra[q] = cand[q]
+    link.update(new); tried |= set(todo)
+    log(f"EuroLeague-Wikidata eslesmesi: yeni {len(new)}/{len(todo)}, toplam {len(link)}/{len(people)}")
+    return {"link": link, "extra": extra, "tried": tried}
+
+def award_winners():
+    """MVP ve Yilin Caylagi kazananlari (odul maddesindeki 'kazanan' kayitlari)."""
+    out = {"MVP": set(), "ROY": set()}
+    for r in sparql("""SELECT ?a ?p WHERE { VALUES ?a { wd:Q222047 wd:Q644357 } { ?a p:P1346 ?s . ?s ps:P1346 ?p } UNION { ?p wdt:P166 ?a } }"""):
+        out[{"Q222047": "MVP", "Q644357": "ROY"}[qid(r["a"])]].add(qid(r["p"]))
+    log(f"Odul kazananlari: MVP {len(out['MVP'])}, ROY {len(out['ROY'])}")
+    return out
 
 # ---------------------------------------------------------------- 3. Wikipedia
 def wp(params):
@@ -334,19 +369,37 @@ def allstars():
 # ---------------------------------------------------------------- birlestirme
 def main():
     os.makedirs(OUT, exist_ok=True)
-    def el():
-        c, p = euroleague()
-        if len(p) < 1000: raise RuntimeError("EuroLeague verisi beklenenden az")
-        return {"clubs": c, "people": p}
-    E = cached("euroleague", el); clubs, people = E["clubs"], E["people"]
+    FULL_DAYS = 90  # arsivin (emekli oyuncular dahil) bastan yenilenme araligi
+
+    prevE, _ = load("euroleague")
+    E = cached("euroleague", lambda: euroleague(prevE))
+    clubs, people = E["clubs"], E["people"]
+
     def wd():
-        P = wikidata_nba()
-        if len(P) < 3000: raise RuntimeError("Wikidata NBA verisi beklenenden az")
+        P, _ = load("wikidata_nba")
+        meta_old, _ = load("archive_info")
+        age = (time.time() - meta_old["full"]) / 86400 if meta_old else 0.0
+        if P is None or age > FULL_DAYS:
+            log("Wikidata: tum NBA oyunculari bastan cekiliyor (arsiv)")
+            ids = wd_all_ids(); P = wd_details(ids, {})
+            if len(P) < 3000: raise RuntimeError("Wikidata NBA verisi beklenenden az")
+            with open(os.path.join(CACHE, "archive_info.json"), "w") as f: json.dump({"_saved": time.time(), "v": {"full": time.time()}}, f)
+        else:
+            act = wd_active_ids()
+            log(f"Wikidata: arsiv {len(P)} oyuncu ({age:.0f} gunluk), sadece aktif {len(act)} oyuncu guncelleniyor")
+            if len(act) < 200: raise RuntimeError(f"aktif oyuncu sayisi supheli: {len(act)}")
+            P = wd_details(act, P)
         return P
-    P = cached("wikidata_nba", wd, 6)
+    P = cached("wikidata_nba", wd)
     C = cached("countries", countries, 30)
-    M = cached("el_wikidata_match", max_age_days=6, fn=lambda: dict(zip(("link", "extra"), match_el_to_wikidata(people, P))))
+    prevM, _ = load("el_wikidata_match")
+    M = cached("el_wikidata_match", lambda: match_el_to_wikidata(people, P, prevM))
     link, extra = M["link"], M["extra"]
+    try: AW = cached("awards", award_winners, 6)
+    except Exception: AW = {}
+    for k, qs in AW.items():
+        for q in qs:
+            if q in P: P[q]["ach"].add(k)
 
     def wiki():
         og_f = lambda t: " men " in (" " + t.lower().replace("men's", "men") + " ") and not any(w in t.lower() for w in ("women", "youth", "girls", "boys", "winners"))
