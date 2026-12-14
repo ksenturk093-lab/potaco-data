@@ -11,42 +11,43 @@ Wilt Chamberlain|USA|C|GSW LAL PHI|AS MVP NC ROY|Big Musty;Dip;Dippy;George Marc
 Bill Russell|USA|C|BOS|AS MVP NC OG|William Felton "Bill" Russell;William Russell|1
 Charles Barkley|USA|F|HOU PHI PHX|AS MVP OG|Amana;Big Daddy;Bread Truck;Chuck;Chuck Barkley;Crisco Kid;Fatboy;Food World;Goodtime Blimp;Love Boat;Pancho;Porkley;Sir Charles;The Chuck Wagon;The Chuckster;The Prince of Pizza;The Round Mound of Re|1
 Tim Duncan|USA|FC|SAS|AS MVP NC ROY|The Big Fundamental;Timothy T. Duncan|1
-Yao Ming|CHN|C|HOU|AS|Ming Yao|1
 Giannis Antetokounmpo|GRE|F|MIA|AS MVP NC|Akumpo;Anteto;Giannis Adetokunbo;Giannis Sina Ougko Antetokounmpo;Giannis Sina Ugo Antetokounmpo;Greek Freak;Yannis Antetokounmpo|1
+Yao Ming|CHN|C|HOU|AS|Ming Yao|1
 Hakeem Olajuwon|USA|C|HOU TOR|AS MVP NC OG|Akeem Abdul Olajuwon;Akeem the Dream;Hakeem the Dream;Little Moses;The Dream;dream shake|1
 Dennis Rodman|USA|F|CHI DAL DET LAL SAS|AS NC||1
 Dirk Nowitzki|GER|F|DAL|AS MVP NC|Dirkules;German Wunderkind|1
 Dwyane Wade|USA|G|CHI CLE MIA|AS NC OG|D-Wade;Father Prime;Flash;Pookie;WOW (Way of Wade)|1
 Karl Malone|USA|F|LAL UTA|AS MVP OG|The Mailman|1
 Allen Iverson|USA|G|DEN DET MEM PHI eBES|AS MVP ROY|The Answer|1
-Dražen Petrović|CRO|G|BKN POR eCIB eMAD|EC|Drazen Petrović|1
 Luka Dončić|SLO|GF|DAL LAL eMAD|AS EC ROY|Luka Doncic|1
+Dražen Petrović|CRO|G|BKN POR eCIB eMAD|EC|Drazen Petrović|1
 Derrick Rose|USA|G|CHI CLE DET MEM MIN NYK|AS MVP ROY|Derrick Martell Rose;Rose|1
 Chris Paul|USA|G|GSW HOU LAC NOP OKC PHX SAS|AS OG ROY||1
+Kyrie Irving|USA|G|BOS CLE DAL|AS NC OG ROY|Kyrie Andrew Irving;Uncle Drew|1
 Tony Parker|FRA|G|CHA SAS eASV|AS NC|William Anthony Parker Jr.|1
 Arvydas Sabonis|LTU|C|POR eMAD eZAL|EC OG|Arvydas Romas Sabonis;Sabas|1
+James Harden|USA|G|BKN CLE HOU LAC OKC PHI|AS MVP OG|James Edward Harden Jr.;The Beard|1
 Jerry West|USA|G|LAL|AS NC OG|Jerome Alan West;Jerry Alan West;Mr. Clutch;Mr. Outside;The Logo;Zeke from Cabin Creek|1
 Kevin Garnett|USA|FC|BKN BOS MIN|AS MVP NC OG|KG;The Big Ticket;The Kid|1
-Kyrie Irving|USA|G|BOS CLE DAL|AS NC OG ROY|Kyrie Andrew Irving;Uncle Drew|1
 Pau Gasol|ESP|FC|CHI LAL MEM MIL POR SAS eBAR|AS NC ROY||1
 Russell Westbrook|USA|G|DEN HOU LAC LAL OKC SAC WAS|AS MVP OG|Mr. Triple Double;Russell Westbrook Jr.|1
 Scottie Pippen|USA|F|CHI HOU POR|AS NC OG|No Tippin' Pippen;Pip;Robin;Scott Pippen|1
 Carmelo Anthony|USA|F|DEN HOU LAL NYK OKC POR|AS OG|Carmelo K. Anthony;Carmelo Kiyan Anthony;Carmelo Kyam Anthony;Melo|1
-James Harden|USA|G|BKN CLE HOU LAC OKC PHI|AS MVP OG|James Edward Harden Jr.;The Beard|1
 Steve Nash|CAN|G|DAL LAL PHX|AS MVP||1
 Julius Erving|USA|F|BKN PHI|AS MVP NC|Doctor J;J. W. Erving;The Doctor|1
 Nikola Jokić|SRB|C|DEN|AS MVP NC|The Serbian King;the Joker|1
-John Stockton|USA|G|UTA|AS OG|John Houston Stockton;Stock|1
 Anthony Davis|USA|FC|DAL LAL NOP WAS|AS NC OG|Anthony Marshon Davis Jr.|1
+John Stockton|USA|G|UTA|AS OG|John Houston Stockton;Stock|1
 Bob Cousy|USA|G|BOS SAC|AS MVP NC|Robert Joseph Cousy|1
+Kawhi Leonard|USA|GF|LAC SAS TOR|AS NC|Kawhi Anthony Leonard|1
 Ray Allen|USA|G|BOS MIA MIL OKC|AS NC OG|Walter Ray Allen, Jr.|1
 Blake Griffin|USA|F|BKN BOS DET|AS ROY|Blake Austin Griffin|1
 Dwight Howard|USA|FC|ATL CHA HOU LAL ORL PHI WAS|AS NC OG|D12;Superman;The Daily Double|1
-Kawhi Leonard|USA|GF|LAC SAS TOR|AS NC|Kawhi Anthony Leonard|1
 Klay Thompson|USA|GF|DAL GSW MIA|AS NC OG|Klay Alexander Thompson|1
 Paul Pierce|USA|F|BKN BOS LAC WAS|AS NC|The Truth|1
 Reggie Miller|USA|G|IND|AS OG|Reggie|1
 Chris Bosh|USA|FC|MIA TOR|AS NC OG|Christopher Wesson Bosh|1
+Damian Lillard|USA|G|MIL POR|AS OG ROY|Daddy Dame;Dame Dolla;Dame Time;Damian Lamonte Ollie Lillard;Damian Lamonte Ollie Lillard Sr.;Damian Lillard Sr.|1
 David Robinson|USA|C|SAS|AS MVP NC OG ROY|D-Rob;The Admiral;The Battleship|1
 Dikembe Mutombo|USA|C|ATL BKN DEN HOU NYK PHI|AS|Dake;Deke;Mt. Mutombo|1
 Moses Malone|USA|FC|ATL HOU LAC MIL PHI SAS WAS|AS MVP NC|Big Mo;Chairman of the Boards;Mo Malone;Mumbles Malone|1
@@ -55,34 +56,33 @@ Jeremy Lin|USA|G|CHA GSW HOU LAL NYK TOR|NC||1
 Manu Ginóbili|ARG|GF|SAS eVIR|AS EC NC OG|Emanuel Ginobili;Manu Ginobili|1
 Phil Jackson|USA|FC|BKN CHI LAL NYK|NC|Action Jackson;PJ;Philip Douglas Jackson;The Zen Master|1
 Vlade Divac|YUG|C|CHA LAL SAC ePAR eRED|AS||1
-Damian Lillard|USA|G|MIL POR|AS OG ROY|Daddy Dame;Dame Dolla;Dame Time;Damian Lamonte Ollie Lillard;Damian Lamonte Ollie Lillard Sr.;Damian Lillard Sr.|1
+Shai Gilgeous-Alexander|CAN|G|LAC OKC|AS MVP NC|SGA;Shai Gilgeous Alexander;Shaivonte Aician Gilgeous-Alexander|1
+Devin Booker|USA|G|PHX|AS OG|D-Book;Devin;Devin Armani Booker|1
 Isiah Thomas|USA|G|DET|AS NC|Isiah Lord Thomas III|1
 Jason Kidd|USA|G|BKN DAL NYK PHX|AS NC OG ROY|Ason Kidd;J-Kidd;Jason "The" Kidd;Mr. Triple Double;The Engine|1
 Marc Gasol|ESP|C|LAL MEM TOR eBAR|AS NC||1
 Metta Sandiford-Artest|USA|GF|CHI HOU IND LAL NYK SAC|AS NC||1
 Patrick Ewing|USA|C|NYK OKC ORL|AS OG ROY|Big Pat;Hoya Destroya;Pat Ewing;Patrick Aloysius Ewing;Patrick Aloysius Ewing, Sr.|1
-Shai Gilgeous-Alexander|CAN|G|LAC OKC|AS MVP NC|SGA;Shai Gilgeous Alexander;Shaivonte Aician Gilgeous-Alexander|1
+Paul George|USA|GF|BOS IND LAC OKC PHI|AS OG|PG13;Paul Clifton Anthony George|1
 Toni Kukoč|CRO|F|ATL CHI MIL PHI|EC NC|Toni Kukoc|1
 Tracy McGrady|USA|GF|ATL DET HOU NYK ORL SAS TOR|AS|Breezy;The Big Sleep|1
 Vince Carter|USA|GF|ATL BKN DAL MEM ORL PHX SAC TOR|AS OG ROY|Air Canada;Vincent Lamar Carter;Vinsanity|1
 Chauncey Billups|USA|G|BOS DEN DET LAC MIN NYK TOR|AS NC|Chauncey Ray Billups;Mr. Big Shot|1
-Devin Booker|USA|G|PHX|AS OG|D-Book;Devin;Devin Armani Booker|1
 Elgin Baylor|USA|F|LAL UTA|AS ROY|Elg;Elgin Gay Baylor;Motormouth;Mr. Inside;Rabbit|1
 John Havlicek|USA|GF|BOS|AS NC|Hondo;Hondo Havlicek;John J. Havlicek;John Joseph Havlicek|1
-Paul George|USA|GF|BOS IND LAC OKC PHI|AS OG|PG13;Paul Clifton Anthony George|1
 Ricky Rubio|ESP|G|CLE MIN PHX UTA eBAR eJOV|EC|Ricard Rubio;Ricard Rubio Vives;Ricard Rubio i Vives|1
 Andrei Kirilenko|RUS|F|BKN MIN UTA eCSK|AS|Andrei Gennadyevich Kirilenko;Andrey Gennadyevich Kirilenko;Andrey Kirilenko|1
 Hidayet Türkoğlu|TUR|F|LAC ORL PHX SAC SAS TOR eIST||Hedo Turkoglu;Hedo Türkoğlu;Mr. Fourth Quarter|1
+Jayson Tatum|USA|F|BOS|AS NC OG|Jayson Christopher Tatum|1
+Jimmy Butler|USA|GF|CHI GSW MIA MIN PHI|AS OG|Jimmy Buckets;Jimmy Butler III|1
 Kevin Love|USA|FC|CLE MIA MIN|AS NC OG|Kevin Wesley Love|1
 Peja Stojaković|SCG|F|DAL IND NOP SAC TOR ePAO eRED|AS NC|Peja Stojakovic;Predrag Stojakovic;Predrag Stojaković|1
 Rajon Rondo|USA|G|BOS CHI DAL LAL SAC|AS NC|Rajon Pierre Rondo|1
+Victor Wembanyama|FRA|FC|SAS eASV|AS|Alien;Wemby|1
 Andre Iguodala|USA|GF|DEN GSW MEM MIA PHI|AS NC OG|Andre Tyler Iguodala|1
 Draymond Green|USA|F|GSW|AS NC OG|Draymond Jamal Green;Draymond Jamal Green Sr.|1
 Gilbert Arenas|USA|G|GSW MEM ORL WAS|AS|Gilbert Jay Arenas, Jr.;Gilbert Jay Arenas,Jr.|1
-Jayson Tatum|USA|F|BOS|AS NC OG|Jayson Christopher Tatum|1
-Jimmy Butler|USA|GF|CHI GSW MIA MIN PHI|AS OG|Jimmy Buckets;Jimmy Butler III|1
 Luol Deng|GBR|F|CHI CLE LAL MIA MIN|AS||1
-Victor Wembanyama|FRA|FC|SAS eASV|AS|Alien;Wemby|1
 Bill Walton|USA|C|BOS LAC POR|AS MVP NC|William Theodore Walton|1
 Bojan Bogdanović|CRO|GF|BKN DET IND NYK UTA WAS eCIB eMAD eULK|||1
 Dominique Wilkins|USA|F|ATL BOS LAC ORL SAS ePAN|AS EC|Dink;Nique Wilkins;The Human Highlight Film|1
@@ -103,7 +103,9 @@ Chris Mullin|USA|F|GSW IND|AS OG|Christopher Paul Mullin|1
 Clyde Drexler|USA|GF|HOU POR|AS NC OG|Clyde the Glide|1
 Enes Kanter Freedom|TUR|C|BOS NYK OKC POR UTA eULK||Enes Freedom;Enes Kanter|1
 George Mikan|USA|C|LAL|AS NC|George Lawrence Mikan|1
+Ja Morant|USA|G|MEM POR|AS ROY|Temetrius Jamel Morant|1
 Jerry Lucas|USA|FC|GSW NYK SAC|AS NC OG ROY|Luke;Mr. Memory|1
+Joel Embiid|USA|C|PHI|AS MVP OG|Joel Hans Embiid|1
 José Calderón|ESP|G|ATL CLE DAL DET LAL NYK TOR eBAS||Jose Calderon;José Manuel Calderón;José Manuel Calderón Borrallo|1
 Jrue Holiday|USA|G|BOS MIL NOP PHI POR|AS NC OG|Jrue Randall Holiday|1
 Juan Carlos Navarro|ESP|G|MEM eBAR|EC|Juan Carlos Navarro Feijoo;La Bomba;La Bomba Navarro|1
@@ -119,9 +121,9 @@ Darko Miličić|SCG|FC|BOS DET MEM MIN NYK ORL|NC|Darko Milicic|1
 DeMar DeRozan|USA|G|TOR|AS OG||1
 Deron Williams|USA|G|BKN CLE DAL UTA eBES|AS OG|D-Will;Deron Michael Williams|1
 Goran Dragić|SLO|G|HOU MIA PHX eBAS eLJU|AS|The dragons|1
-Ja Morant|USA|G|MEM POR|AS ROY|Temetrius Jamel Morant|1
+Jalen Brunson|USA|G|DAL NYK|AS NC|Jalen Marquis Brunson|1
 James Worthy|USA|F|LAL|AS NC|Big Game James;Clever;J-Dub;James Ager Worthy|1
-Joel Embiid|USA|C|PHI|AS MVP OG|Joel Hans Embiid|1
+Jaylen Brown|USA|F|BOS PHI|AS NC|Jaylen Marselles Brown|1
 Leandro Barbosa|BRA|G|BOS GSW IND PHX TOR WAS|NC|Leandrinho;Leandro Mateus Barbosa|1
 Pat Riley|USA|GF|LAL PHX|NC|MacGyver;Patrick James "Pat" Riley;Riles;Riley|1
 Robert Parish|USA|C|BOS CHA CHI GSW NOP|AS NC|Robert Lee Parish|1
@@ -132,18 +134,17 @@ Dejan Bodiroga|SCG|F|eBAR ePAN eROM|EC||1
 Domantas Sabonis|LTU|FC|IND OKC SAC eMAL|AS||1
 Ersan İlyasova|TUR|F|ATL DET MIL OKC ORL PHI eBAR eIST eULK||Ersan Ilyasova|1
 Grant Hill|USA|F|DET LAC ORL PHX|AS OG ROY|G-Money;Grant Henry Hill;Mr. Nice|1
-Jalen Brunson|USA|G|DAL NYK|AS NC|Jalen Marquis Brunson|1
 Jonas Valančiūnas|LTU|C|MEM TOR eLIE eZAL|||1
 LaMarcus Aldridge|USA|F|LAL POR|AS|LaMarcus Nurae Aldridge|1
 Tyson Chandler|USA|C|CHA CHI DAL NOP NYK PHX|AS NC OG|Tyson Cleotis Chandler|1
 Alexey Shved|RUS|G|HOU MIN NYK PHI eCSK eKHI|EC|Aleksei Shved;Alexey Viktorovich Shved|1
 Andrew Wiggins|CAN|F|GSW MIA MIN|AS NC ROY|Andrew Christian Wiggins|1
+Bam Adebayo|USA|F|MIA|AS OG|Edrice Adebayo;Edrice Femi Adebayo|1
 Boris Diaw|FRA|GFC|ATL CHA PHX SAS ePAU|NC|Boris Babacar Diaw-Riffiod|1
 Carlos Boozer|USA|F|CHI CLE LAL UTA|AS OG|Booz;Booz Cruise;CBooz;Carlos Austin Boozer, Jr.|1
 Dennis Schröder|GER|G|ATL LAL||Dennis Mike Schröder;Dennis Schroder;Dennis Schroeder|1
 Doc Rivers|USA|G|ATL LAC NYK ORL SAS|AS||1
 JaVale McGee|USA|FC|DAL DEN LAL PHI|NC OG|JaVale Lindy McGee|1
-Jaylen Brown|USA|F|BOS PHI|AS NC|Jaylen Marselles Brown|1
 Kristaps Porziņģis|LAT|F|BOS DAL NYK WAS|AS NC|Kristaps Porzingis;The Unicorn|1
 Manute Bol|SUD|C|GSW MIA PHI||'Nute;Iron Bol;Minutiae;Raan Cheg;The Dinka Dunker;The Project|1
 Marcin Gortat|POL|C|LAC ORL PHX WAS eCOL||Marcin Janusz Gortat|1
@@ -151,21 +152,22 @@ Mike Bibby|USA|G|ATL MEM MIA NYK SAC WAS|||1
 Muggsy Bogues|USA|G|CHA GSW TOR WAS||Apple;Billy;Muggs;Tyrone Curtis Bogues|1
 Nicolas Batum|FRA|GF|CHA LAC PHI POR eLEM eNAN||Nic Batum;Nicolas Carson Batum;conchita|1
 Rudy Fernández|ESP|GF|DEN POR eJOV eMAD|EC|Rudy Fernandez|1
+Tyrese Haliburton|USA|G|IND SAC|AS OG||1
 Šarūnas Jasikevičius|LTU|G|GSW IND eBAR eLIE eLJU ePAN eTEL eULK eZAL|EC|Saras Jasikevicius;Sarunas Jasikevicius;Šaras|1
 Žydrūnas Ilgauskas|USA|C|CLE MIA|AS|Big Z;Zydrunas Ilgauskas|1
-Bam Adebayo|USA|F|MIA|AS OG|Edrice Adebayo;Edrice Femi Adebayo|1
 Chris Webber|USA|FC|DET GSW PHI SAC WAS|AS ROY|Mayce Edward Christopher Webber III|1
 Dave Cowens|USA|FC|BOS GSW MIL NOP|AS MVP NC ROY|David William Cowens|1
 Dino Rađa|CRO|FC|BOS eCIB eOLY ePAN|EC||1
+Donovan Mitchell|USA|G|CLE UTA|AS|Donovan Mitchell Jr.;Donovan Vernell Mitchell Jr.|1
 Elton Brand|USA|FC|ATL CHI DAL LAC PHI|AS ROY|Elton Tyron Brand|1
 Emeka Okafor|USA|FC|NOP PHI WAS|ROY|Chukwuemeka Ndubuisi Okafor|1
+Jamal Murray|CAN|G|DEN|AS NC||1
 Joe Johnson|USA|GF|ATL BKN BOS MIA PHX|AS|Joe Marcus Johnson|1
 Jusuf Nurkić|BIH|C|DEN POR eCED||Jusuf Nurkic|1
 Lonzo Ball|USA|G|CHI||Lonzo Anderson Ball;Zo|1
 Marco Belinelli|ITA|G|CHI GSW NOP SAS TOR eFOR eVIR|NC|Marco Stefano Belinelli|1
 Nate Robinson|USA|G|BOS CHI DEN GSW LAC NOP NYK OKC|||1
 Richard Hamilton|USA|GF|CHI DET WAS|AS NC|Richard Clay Hamilton;Rip;Rip Hamilton|1
-Tyrese Haliburton|USA|G|IND SAC|AS OG||1
 Walt Frazier|USA|G|CLE NYK|AS NC|Clyde Frazier;Mr. Cool;Walter Frazier Jr.|1
 Willis Reed|USA|FC|NYK|AS MVP NC ROY|Willis Reed Jr.;Willis Reed, Jr.|1
 Zach LaVine|USA|G|CHI MIN SAC|AS OG|Zachary LaVine;Zachary Thomas LaVine|1
@@ -176,11 +178,9 @@ Cedi Osman|TUR|GF|CLE eIST ePAN|||1
 Danilo Gallinari|ITA|F|ATL DEN LAC NYK OKC eMIL|||1
 DeAndre Jordan|USA|C|DEN LAC NYK|AS NC OG|Hyland DeAndre Jordan Jr.;Hyland DeAndre Jordan, Jr.|1
 DeMarcus Cousins|USA|C|GSW LAL NOP SAC|AS OG|Boogie;Boogie Cousins;DeMarcus Amir Cousins|1
-Donovan Mitchell|USA|G|CLE UTA|AS|Donovan Mitchell Jr.;Donovan Vernell Mitchell Jr.|1
 Erik Spoelstra|USA|G|MIA||Erik Jon Spoelstra|1
 Gerald Wallace|USA|F|BKN BOS CHA GSW POR SAC|AS|Gerald Jermaine Wallace|1
 Greg Oden|USA|C|MIA POR eMAD||Gregory Wayne Oden Jr.|1
-Jamal Murray|CAN|G|DEN|AS NC||1
 Jason Richardson|USA|G|CHA GSW ORL PHI PHX||Jason Anthoney "J-Rich" Richardson|1
 Jermaine O'Neal|USA|FC|BOS GSW IND MIA PHX POR TOR|AS|Jermaine L. O'Neal;Jermaine Lee O'Neal|1
 Kyle Lowry|USA|G|HOU MEM TOR|AS NC OG|Kyle Terrell Lowry|1
@@ -205,6 +205,7 @@ Joe Dumars|USA|G|DET|AS NC|Joe Dumars III|1
 John Wall|USA|G|HOU LAC|AS|Johnathan Hildred Wall, Jr.|1
 Jorge Garbajosa|ESP|F|TOR eBAS eKHI eMAD eMAL eTRE||Jorge Garbajosa Chaparro;Jorge Garbajosa Chaparro Jr.|1
 Khris Middleton|USA|F|DET MIL|AS NC OG|James Khristian Middleton|1
+LaMelo Ball|USA|G|CHA|AS|LaMelo LaFrance Ball|1
 Lauri Markkanen|FIN|F|CHI CLE UTA|AS|Lauri Elias Markkanen;The Finnisher|1
 Mehmet Okur|TUR|F|BKN DET UTA eIST|AS NC|Mehmet Murat Okur|1
 Pascal Siakam|CMR|F|IND TOR|AS NC|Spicy P|1
@@ -212,6 +213,7 @@ Patty Mills|AUS|G|POR SAS eASV|NC|Patrick Mills;Patrick Sammie Mills;Patrick Sam
 Sergio Llull|ESP|G|eMAD|EC||1
 Shareef Abdur-Rahim|USA|F|ATL POR SAC|AS OG|Abdur-Rahim;Julius Shareef Abdur-Rahim|1
 Tiago Splitter|BRA|FC|ATL PHI SAS eBAS ePAM|NC|Tiago Splitter Beims|1
+Trae Young|USA|G|ATL|AS|Rayford Trae Young|1
 Alex Len|USA|C|ATL LAL PHX SAC TOR WAS eMAD||Oleksiy Len|1
 Ben Simmons|AUS|F|BKN PHI|AS ROY|Benjamin David Simmons;Benjamin Simmons|1
 Bob McAdoo|USA|C|BKN BOS DET LAL NYK PHI|AS EC MVP NC ROY|Robert Allen McAdoo|1
@@ -225,7 +227,6 @@ Eric Gordon|USA|G|LAC NOP||Eric Ambrose Gordon, Jr.;Eric Gordon, Jr.|1
 Gheorghe Mureșan|ROU|C|BKN WAS||Gheorghe Muresan|1
 Jan Veselý|CZE|FC|DEN WAS eBAR ePAR eULK|EC|Jan Vesely|1
 Kemba Walker|USA|G|BOS CHA|AS|Kemba Hudley Walker|1
-LaMelo Ball|USA|G|CHA|AS|LaMelo LaFrance Ball|1
 Mitch Richmond|USA|G|GSW LAL SAC WAS|AS NC OG ROY|Mitchell James "Mitch" Richmond;Mitchell James Richmond III|1
 Nate Archibald|USA|G|BKN BOS MIL SAC|AS NC|Nathaniel Archibald;Tiny Archibald|1
 Nikola Vučević|MNE|C|BOS CHI ORL PHI|AS||1
@@ -236,7 +237,6 @@ Sergio Rodríguez|ESP|G|NYK PHI POR SAC eCSK eEST eMAD eMIL|EC|Sergio Rodriguez;
 Shawn Bradley|GER|C|BKN DAL PHI||Shawn Paul Bradley|1
 Steven Adams|NZL|C|NOP OKC||Steven Funaki Adams|1
 Tornike Shengelia|GEO|FC|BKN CHI eBAR eBAS eCHA eCSK eDUB ePAM eVIR||Toko|1
-Trae Young|USA|G|ATL|AS|Rayford Trae Young|1
 Willy Hernangómez|ESP|FC|CHA NOP NYK eBAR eMAD|||1
 Zion Williamson|USA|F|NOP|AS|Williamson, Zion;Zion Lateef Williamson;Zion Williams|1
 Al Horford|DOM|FC|ATL BOS OKC PHI|AS NC|Al Joel Horford;Alfred Horford;Alfred Joel Horford;Alfred Joel Horford Reynoso|1
@@ -275,6 +275,7 @@ Antonio McDyess|USA|F|DEN DET NYK PHX SAS|AS OG|Antonio Keithflen McDyess|1
 Ben Gordon|GBR|G|CHA CHI DET ORL||Benjamin Ashenafi Gordon|1
 Bismack Biyombo|COD|FC|CHA ORL TOR||Bismack Biyombo Sumba|1
 Boban Marjanović|SRB|C|DAL DET LAC PHI SAS eCSK eRED eULK eZAL||Boban Marjanovic;Bobi|1
+Cade Cunningham|USA|G|DET|AS|Cade Parker Cunningham|1
 Dante Exum|AUS|GF|CLE UTA eBAR ePAR||Dante Liman Exum|1
 Darius Songaila|LTU|FC|CHI NOP PHI eCSK eGAL eLIE eZAL|||1
 Felipe Reyes|ESP|FC|eEST eMAD|EC||1
@@ -301,7 +302,6 @@ Andris Biedriņš|LAT|C|GSW||Andris Biedrins|1
 Andrés Nocioni|ARG|F|CHI PHI SAC eBAS eMAD|EC OG|Andres Nocioni|1
 Aron Baynes|AUS|FC|BOS DET PHX SAS TOR eLIE eLJU|NC|Aron John Baynes|1
 Brandon Jennings|USA|G|DET MIL ORL eROM||Brandon Byron Jennings|1
-Cade Cunningham|USA|G|DET|AS|Cade Parker Cunningham|1
 Caron Butler|USA|GF|DAL DET LAC LAL MIA MIL OKC SAC WAS|AS NC||1
 Chris Andersen|USA|FC|DEN MEM MIA NOP|NC|Birdman;Christopher Claus Andersen|1
 Detlef Schrempf|USA|F|DAL IND OKC POR|AS||1
@@ -333,6 +333,7 @@ Sergei Monia|RUS|GF|POR SAC eCSK eDYN eKHI||Sergei Alexandrovich Monia;Sergey Al
 Taj Gibson|USA|F|CHI NYK||Taj Jami Gibson|1
 Thodoris Papaloukas|GRE|G|eCSK eOLY eTEL|EC|Theodoros Papaloukas|1
 Tony Allen|USA|GF|BOS MEM|NC||1
+Tristan Thompson|CAN|FC|CLE|NC|Tristan Trevor James Thompson|1
 Yi Jianlian|CHN|F|BKN DAL MIL WAS|||1
 Zach Randolph|USA|FC|LAC MEM NYK POR SAC|AS|Z-Bo;Zachary McKenley Randolph;Zachary Randolph|1
 Adam Morrison|USA|F|CHA LAL eBES eRED|NC|Adam John Morrison|1
@@ -364,7 +365,6 @@ Sasha Kaun|RUS|C|CLE eCSK|NC|Aleksandr Kaun;Aleksandr Olegovich Kaun|1
 Steve Smith|USA|G|ATL CHA MIA NOP POR SAS|AS NC OG|Steve Delano Smith;Steven Delano Smith|1
 Sviatoslav Mykhailiuk|UKR|G|DET LAL|NC|Svi Mykhailiuk;Sviat Mykhailiuk;Sviatoslav "Svi" Mykhailiuk|1
 Tobias Harris|USA|F|DET LAC MIL ORL PHI||Tobias John Harris|1
-Tristan Thompson|CAN|FC|CLE|NC|Tristan Trevor James Thompson|1
 Udonis Haslem|USA|F|MIA|NC||1
 Vassilis Spanoulis|GRE|G|HOU eOLY ePAN|EC||1
 Vitaly Fridzon|RUS|G|eCSK eDYR eKHI|EC||1
@@ -435,7 +435,7 @@ Fran Vázquez|ESP|C|eBAR eMAL|EC||1
 Gregor Fučka|ITA|F|eBAR eFOR eROM|EC||1
 Hanno Möttölä|FIN|FC|ATL eARI eBAS eFOR ePES eZAL||Hanno Aleksanteri Mottola;Hanno Mottola|1
 Jaka Lakovič|SLO|G|eBAR eGAL eMES ePAN|EC||1
-Jalen Green|USA|G|HOU||Jalen Mawrence Green|1
+Jalen Green|USA|G|HOU||Jalen Romande Green|1
 Jason Williams|USA|G|MEM MIA ORL SAC|NC|Duck;J-Dub;J-Will;Jason Chandler Williams;Showtime;The White Shadow;White Folks|1
 Jeff Teague|USA|G|ATL|AS NC|Jeffrey Demarco Teague;Jeffrey Teague|1
 Jerry Stackhouse|USA|GF|ATL BKN DAL DET MIA MIL PHI WAS|AS|Jerry Darnell Stackhouse|1
@@ -449,10 +449,11 @@ Marcelinho Huertas|BRA|G|LAL eBAR eBAS eDUB eJOV|||1
 Marcus Morris Sr.|USA|F|BOS CLE DET HOU LAC NYK PHI PHX||Marcus Morris;Marcus Thomas Morris Sr.|1
 Michael Finley|USA|GF|BOS DAL PHX SAS|AS NC|Michael Howard Finley|1
 Mickaël Piétrus|FRA|GF|BOS GSW ORL PHX TOR ePAU||Mickael Pietrus;Mickaël Marvin Soriano Piétrus|1
+Paolo Banchero|USA|F|ORL|AS ROY||1
 Predrag Danilović|YUG|G|DAL MIA ePAR|EC|Predrag Danilovic;Sasha Danilovic|1
 Rik Smits|NED|C|IND|AS||1
 Robertas Javtokas|LTU|C|eKHI eLIE ePAM ePAN eZAL|EC||1
-Rodrigue Beaubois|FRA|GF|DAL eBAS eIST eSTR|EC NC|Roddy Beaubois;Rodrigue Gabriel Beaubois|1
+Rodrigue Beaubois|FRA|GF|DAL eBAS eIST ePRS eSTR|EC NC|Roddy Beaubois;Rodrigue Gabriel Beaubois|1
 Ronny Turiaf|FRA|F|GSW LAC LAL MIA MIN NYK WAS eASV|NC||1
 Samuel Dalembert|CAN|C|DAL HOU MIL NYK PHI SAC||Haitian Sensation;Samuel Davis Dalembert;Slammin' Sammy|1
 Semih Erden|TUR|FC|BOS CLE eBES eDAR eIST ePAR eULK|||1
@@ -497,7 +498,6 @@ Miroslav Raduljica|SRB|C|eIST eMIL ePAN ePAR eRED|||1
 Moritz Wagner|GER|F|ORL eBER||Mo Wagner;Moe Wagner;Victor Moritz Wagner|1
 Nick Young|USA|GF|DEN LAC LAL PHI|NC|Nicholas Aaron Young;Swaggy P|1
 Otto Porter|USA|F|CHI WAS|NC|Otto Porter Jr.;Otto Porter, Jr.|1
-Paolo Banchero|USA|F|ORL|AS ROY||1
 Ralph Sampson|USA|C|GSW HOU SAC WAS|AS ROY|Ralph Lee Sampson, Jr.;The Stick|1
 Reggie Jackson|USA|G|DET OKC|NC|Reginald Jackson;Reginald Shon Jackson|1
 Rick Adelman|USA|G|CHI GSW MIN POR SAC UTA||Richard Leonard Adelman|1
@@ -2037,7 +2037,6 @@ DaQuan Jeffries|USA|GF|SAC eBES||DaQuan Marquel Jeffries|1
 DaRon Holmes II|USA|F|DEN||DaRon Rodrick Holmes II|1
 Damon Jones|USA|G|BOS DAL DET GSW MIA MIL||Damon Darron Jones|1
 Dan Roundfield|USA|FC|ATL DET IND WAS|AS|Danny Roundfield;Danny Thomas Roundfield;Dr. Rounds;Rounds|1
-Darryn Peterson|USA|F|UTA|||1
 Darío Brizuela|ESP|G|eBAR|||1
 David Fizdale|USA|G|ATL GSW MIA||David Sean Fizdale|1
 David Greenwood|USA|FC|CHI DEN DET SAS|NC|Dave Greenwood;Dave Kasim "David" Greenwood;David Kasim Greenwood;David Murphy-Kasim Greenwood|1
@@ -3747,6 +3746,7 @@ Dan Swartz|USA|F|BOS|NC||1
 Danya Abrams|USA|F|eMAL|||0
 Darnell Mee|USA|G|DEN||LaFarrell Darnell Mee|0
 Darrin Hancock|USA|GF|ATL CHA MIL SAS|||0
+Darryn Peterson|USA|F|UTA|||0
 Dave Batton|USA|C|SAS WAS||David Robert Batton|0
 Dave Gambee|USA|F|DET GSW HOU MIL PHI SAC|NC|David P. Gambee|1
 Dave Jamerson|USA|G|BKN HOU UTA||John David Jamerson|0
@@ -4702,6 +4702,7 @@ Trenton Meacham|USA|G|eMIL eNTR|||0
 Trevor Cooney|USA|G|eBAS|||0
 Trevor Wilson|USA|F|ATL LAL PHI SAC|||0
 Trey Kell|SYR|G|eMIL|||0
+Tyler Bilodeau|USA|F|BKN|||0
 Tyler Lydon|USA|F|DEN||Shoeless;Ty Lydon;Tyler Robert Lydon|0
 Tyrone Britt|USA|G|HOU|||0
 Tyrone Ellis|GEO|G|eFRA eNAP|||0
@@ -4947,7 +4948,7 @@ Eddie Lee Wilkins|USA|FC|NYK PHI|||0
 Eddie Miller|USA|C|ATL||Edwin B. Miller|0
 Edmund Lawrence|USA|C|DET|||0
 Egidijus Dimša|LTU|C|eKLA|||0
-Eli Ndiaye|ESP|FC|ATL eMAD|EC|Eli John N'Diaye;Eli John Ndiaye|1
+Eli Ndiaye|SEN|FC|ATL eMAD|EC|Eli John N'Diaye;Eli John Ndiaye|1
 Elijah Johnson|USA|G|eIST|||0
 Elston Turner|USA|GF|CHI DAL DEN|||0
 Emanual Davis|USA|G|ATL HOU|||0
@@ -5358,7 +5359,6 @@ Tracy Jackson|USA|G|BOS CHI IND||Tracy Cordell Jackson|0
 Tracy Moore|USA|G|DAL DET HOU||Tracy Lamont Moore|0
 Tre Kelley|USA|G|eCIB|||0
 Trevor Ruffin|USA|G|PHI PHX|||0
-Tyler Bilodeau|USA|F|BKN|||0
 Tyrone Grant|USA|F|eMIL|||0
 Vangelis Sklavos|GRE|F|eOLY||Evangelos Sklavos|0
 Vince Taylor|USA|G|NYK||Vincent Caldwell Taylor|0
